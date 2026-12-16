@@ -1,608 +1,1860 @@
-Cell Reports
-
-Article
-
-# Combined Positive and Negative Feedback Allows Modulation of Neuronal Oscillation Frequency during Sensory Processing
-
-![img-0.jpeg](img-0.jpeg)
-Graphical Abstract
-
-# Authors
-
-Byeongwook Lee, Dongkwan Shin, Steven P. Gross, Kwang-Hyun Cho
-
-# Correspondence
-
-ckh@kaist.ac.kr
-
-# In Brief
-
-Lee et al. discover that precisely organized synaptic connectivity among cortical pyramidal cells and various classes of interneurons (expressing SST, VIP, and PV) enables sensitive frequency modulation of slow oscillations to encode top-down inputs and results in cross-frequency coupling with bottom-up-mediated fast oscillations.
-
-# Highlights
-
-- A computational neuronal circuit model of sensory cortex layers 2 and 3 is constructed
-- Cooperation of SST, VIP, and PV cells determines neuronal oscillation dynamics
-- The core structure regulating the top-down modulation of slow oscillation is found
-- The feedback between SST and VIP cells determines adaptability to top-down input
-
-#
-
-Lee et al., 2018, Cell Reports 25, 1548-1560
-
-November 6, 2018 © 2018 The Authors.
-
-https://doi.org/10.1016/j.celrep.2018.10.029
-
-CellPress
-
-OPEN ACCESS
-
-CellPress
-
-Cell Reports
-
-Article
-
-# Combined Positive and Negative Feedback Allows Modulation of Neuronal Oscillation Frequency during Sensory Processing
-
-Byeongwook Lee, $^{1}$  Dongkwan Shin, $^{1}$  Steven P. Gross, $^{2}$  and Kwang-Hyun Cho $^{1,3,*}$
-
-$^{1}$ Laboratory for Systems Biology and Bio-inspired Engineering, Department of Bio and Brain Engineering, Korea Advanced Institute of Science and Technology (KAIST), Daejeon 34141, Republic of Korea
-
-$^{2}$ Department of Developmental and Cell Biology, UC Irvine, Irvine, CA 92697, USA
-
-3Lead Contact
-
-*Correspondence: ckh@kaist.ac.kr
-
-https://doi.org/10.1016/j.celrep.2018.10.029
-
-# SUMMARY
-
-A key step in sensory information processing involves modulation and integration of neuronal oscillations in disparate frequency bands, a poorly understood process. Here, we investigate how top-down input causes frequency changes in slow oscillations during sensory processing and, in turn, how the slow oscillations are combined with fast oscillations (which encode sensory input). Using experimental connectivity patterns and strengths of interneurons, we develop a system-level model of a neuronal circuit controlling these oscillatory behaviors, allowing us to understand the mechanisms responsible for the observed oscillatory behaviors. Our analysis discovers a circuit capable of producing the observed oscillatory behaviors and finds that a detailed balance in the strength of synaptic connections is the critical determinant to produce such oscillatory behaviors. We not only uncover how disparate frequency bands are modulated and combined but also give insights into the causes of abnormal neuronal activities present in brain disorders.
-
-# INTRODUCTION
-
-Cognitive processes—including attention, memory formation, and sensory processing—are tightly correlated with neuronal oscillations involving multiple timescales. Depending on top-down influences, oscillations in the low-frequency range (3–20 Hz) undergo context-dependent frequency modulations, which deliver specific commands of the higher-order cortex, suggesting that sensitive frequency modulation plays a crucial role in cognitive processes by rendering neuronal communication effective, precise, and selective (Bastos et al., 2015; Engel et al., 2001; Fries, 2015; Kilavik et al., 2012; Michalareas et al., 2016). Indeed, these frequency changes likely coordinate specific cortical functions, such as stimulus selection (Schroeder and Lakatos, 2009), multisensory integration (van Atteveldt et al., 2014), and motor planning (Rickert et al., 2005) through combining with fast neuronal oscillations (&gt;20 Hz; phenomenon referred to as “cross-frequency coupling” [CFC]), which typically encode sensory stimuli (Canolty and Knight, 2010; Hyafil et al., 2015; Schroeder and Lakatos, 2009). CFC has recently received attention due to its participation in cognitive processing (Hyafil et al., 2015). Not surprisingly, altered oscillatory behaviors (e.g., abnormal frequency modulation of slow oscillations and abnormal CFC) are reported to cause cognitive deficits in various brain disorders (Basar- Eroglu et al., 2008; Hong et al., 2004; Javitt, 2009; Koh et al., 2011; Marco et al., 2011). However, in spite of such experimental interest and demonstrated importance, how slow oscillations are modulated, and how their combination with fast oscillations is controlled, remains unclear.
-
-Although exactly how these oscillatory behaviors are formed and controlled remains unclear, we do know spatially where these processes occur: in the superficial layers (layers 2 and 3) of the sensory cortex (Chen et al., 2017). Layers 2 and 3 of the sensory cortex play a central role in sensory processing as they receive and integrate local feedforward inputs (i.e., bottom-up sensory inputs) and top-down inputs from other cortical areas (Harris and Mrsic-Flogel, 2013; Karnani et al., 2016; Lee et al., 2013; Zhang et al., 2014). In particular, the cortico-cortical top-down inputs to layers 2 and 3 are thought to be crucial for context-dependent sensory processing (Bastos et al., 2015; Harris and Mrsic-Flogel, 2013; Lee et al., 2013; Zhang et al., 2014).
-
-Sensory processing is likely to be reflected in the spiking activity of neurons, and synchronized oscillatory firing activity of pyramidal cells (PCs) at various frequencies has been typically detected in layers 2 and 3 of the sensory cortex (Chen et al., 2017; Womelsdorf et al., 2014). Although multiple features contribute to determining the firing activity of PCs, the contribution of the three largest inhibitory interneurons (INs), which represent  $90\%$  of INs in layers 2 and 3 of the sensory cortex, has gained much attention (Pfeffer et al., 2013). Somatostatin-expressing INs (SST INs) and parvalbumin-expressing INs (PV INs) have been shown to contact PCs and mediate synchronized oscillatory activity of PCs in distinct frequency ranges (with SST INs mediating oscillations in the 5- to  $30\mathrm{-Hz}$  range and PV INs mediating oscillations in the  $&gt;20\mathrm{-Hz}$  range; Chen et al., 2017). Moreover, vasoactive intestinal-peptide-expressing INs (VIP INs) are the main recipients of top-down input from higher-order cortex and mediate disinhibition of PCs through inhibiting SST INs (Lee et al., 2013; Pi et al., 2013; Zhang et al., 2014).
-
-Cell Reports 25, 1548-1560, November 6, 2018 © 2018 The Authors.
-
-This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
-
-CC BY-NC
-
-OPEN ACCESS
-
-CellPress
-
-A
-![img-1.jpeg](img-1.jpeg)
-(A) Schematic of the neuronal circuit created by the three interneuron (IN) classes and excitatory pyramidal cells (PCs). Inputs to modulate the circuit's activity come from the higher order cortex (top-down input) and the inter-layer (local feedforward input).
-
-B
-![img-2.jpeg](img-2.jpeg)
-(B) Schematic of the nested oscillators  $\mathrm{NF}_{\mathrm{PC - SST}}$  in blue and  $\mathrm{NF}_{\mathrm{PC - PV}}$  in red). PCs participate in the generation of both SST-dominated oscillation (in theta to beta range) and PV-dominated oscillation (in gamma range).
-(C) Connection probabilities (Pcon) of pathways within  $\mathrm{NF}_{\mathrm{PC - SST}}$  and  $\mathrm{NF}_{\mathrm{PC - PV}}$  were chosen to mediate two distinct synchronized oscillatory activities of the PCs. (D) Spike rasters show the spike times of the PC population in each oscillator, reflecting the ensemble dynamics. With the assigned Pcon over the pathways,  $\mathrm{NF}_{\mathrm{PC - SST}}$  generates an 18-Hz oscillation (left, blue) and  $\mathrm{NF}_{\mathrm{PC - PV}}$  generates a 75-Hz oscillation (right, red).
-
-![img-3.jpeg](img-3.jpeg)
-C
-
-![img-4.jpeg](img-4.jpeg)
-D
-Figure 1. Neuronal Circuit Comprised of Heterogeneous Interneuron Classes in Layers 2 and 3 of the Sensory Cortex
-
-![img-5.jpeg](img-5.jpeg)
-
-These three IN classes (i.e., SST, VIP, and PV INs) were recently shown to form specific synaptic connections with distinct connection strengths (Figure S1) that define a specifically organized synaptic circuit (Pfeffer et al., 2013; Figure 1A). However, an understanding of the functional ramification of the specific connectivity properties for each IN class is still lacking (Schroter et al., 2017). Here, we investigated exactly this, that is, how specific connectivity properties of these three IN classes contribute to modulate slow oscillations and further control CFC between slow and fast oscillations.
-
-Overall, we identified two particularly important substructures—(1) interlinked positive and negative feedback structure among VIP INs, SST INs, and PCs and (2) unidirectional synaptic inhibition of SST INs acting on PV INs—which, together with the connection strengths that hold them together, are optimally designed to generate, modulate, and combine the crucial oscillatory behaviors required for sensory processing. Thus, our analysis discovered how the circuit in layers 2 and 3 intrinsically generates oscillations; second, how it maximizes the frequency modulation sensitivity of slow oscillations to top-down input; and finally, how it allows stable CFC between slow and fast oscillations.
-
-# RESULTS
-
-## Construction of a Computational Interneuron Circuit Model Found in Layers 2 and 3 of the Sensory Cortex
-
-We constructed a computational spiking neural circuit that reflects the experimentally measured connectivity properties of
-
-the comprising neuronal classes (Figure 1A; Pfeffer et al., 2013). Each neuronal class was modeled by taking experimentally determined electrophysiological membrane properties and the population distribution in layers 2 and 3 of the sensory cortex (see Method Details). Two excitatory Poisson inputs representing a local feedforward (bottom-up) and long-range top-down input were given to the circuit (see Method Details). To exclusively examine the effect of top-down influence (which is represented by top-down input strength) on the circuit dynamic, the local feedforward input was kept constant in time and the top-down input strength was varied (see Method Details). By examining various combinations of connection probability (Pcon) between pre- and postsynaptic neuronal populations, we directly linked each combination to the response properties of PCs for varying top-down input strength. Especially, we focused on generating a "rhythmic mode" operation (Bastos et al., 2015; Chen et al., 2017; Michalareas et al., 2016; Womelsdorf et al., 2014; i.e., functions in an oscillatory-based regime), which occurs in layers 2 and 3 of the sensory cortex. We thus searched for a combination of Pcon among the pathways that (1) generates slow and fast oscillations, (2) modulates frequency of slow oscillation over varying top-down input strength, and finally (3) creates CFC between slow and fast oscillations. Finally, we compared theoretical behavior of our model with these chosen values to experimentally determined data.
-
-First, we noticed that the circuit contains two nested negative feedback (NF) structures,  $\mathrm{NF}_{\mathrm{PC - SST}}$  and  $\mathrm{NF}_{\mathrm{PC - PV}}$  (Figure 1B), where PCs are involved in both NF structures. NF structures involving PCs and INs are ubiquitously found in neuronal
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN
-
-ACCESS
-
-CellPress
-
-![img-6.jpeg](img-6.jpeg)
-A
-
-![img-7.jpeg](img-7.jpeg)
-B
-
-![img-8.jpeg](img-8.jpeg)
-D
-
-![img-9.jpeg](img-9.jpeg)
-E
-
-![img-10.jpeg](img-10.jpeg)
-
-![img-11.jpeg](img-11.jpeg)
-C
-Figure 2. Frequency Modulation Mediated by an Interlinked Positive and Negative Feedback Structure among Pyramidal Cells, SST Interneurons, and VIP Interneurons
-
-![img-12.jpeg](img-12.jpeg)
-F
-
-(A) Schematic with a sub-circuit of the circuit in Figure 1A, indicating an interlinked positive and negative feedback (IPNF) structure. After determining the  $\mathrm{Pcon}_{\mathrm{PC}\rightarrow \mathrm{SST}}$  and  $\mathrm{Pcon}_{\mathrm{SST}\rightarrow \mathrm{PC}}$  for  $\mathrm{NF}_{\mathrm{PC - SST}}$  to act as an oscillator (Figure 1C), we now include positive feedback (PF) by including the interactions with the VIP INs,
-
-(legend continued on next page)
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN ACCESS CellPress
-
-networks. Because they have been proposed to generate oscillatory activity (Prill et al., 2005; Wilson and Cowan, 1972), we hypothesized that here these structures might participate in generating the observed collective slow (3–20 Hz) and fast (&gt;20 Hz) oscillations in layers 2 and 3 of the sensory cortex (Chen et al., 2017). Moreover, additional work found that the peak frequency of the NF structure is primarily determined by the specific balance of connectivity strengths for pathways within the structure (Börgers and Kopell, 2003; Brunel and Wang, 2003; Shin and Cho, 2013). As noted above, modulating Pcon allows control of synaptic connectivity strengths, thus, in principle, allowing us to tune the oscillation frequencies for the two NF structures, NF_PC-SST and NF_PC-PV. We denote the connectivity strengths for these substructures as Pcon_NF. We chose a particular Pcon_NF for each pathway (Figure 1C) that generates highly synchronized oscillatory activities of the PCs (see Figure S2 and Method Details for details). With such Pcon_NF, in response to local feedforward input, the NF_PC-SST generated an 18-Hz oscillation (Figure 1D, left) and the NF_PC-PV generated a 75-Hz oscillation (Figure 1D, right), within the frequency ranges of typical beta and gamma oscillations, respectively, and consistent with experimentally determined frequencies (Chen et al., 2017). As such, we kept Pcon_NF fixed for all further analyses.
-
-## The Synaptic Structure Constructed by Distinct Connectivity Patterns of VIP Interneurons, SST Interneurons, and PCs Meets the Structural Prerequisite for High Adaptability to Top-Down Input
-
-Because PV INs are considered to contribute more on encoding bottom-up sensory input rather than top-down input, we initially excluded the PV INs from the circuit to investigate the circuit's top-down processing. Thus, we focused on the part of the circuit that includes VIP INs, SST INs, and PCs. Intriguingly, we observed that these three neuronal classes are connected by positive-plus-negative feedback structures (Figure 2A, left). Although a single negative feedback structure can produce sustained oscillations, and single negative and positive feedback structures are found in some biological networks (Eshaghi et al., 2010; Gouzé, 1998; Kim et al., 2007, 2010; Kim and Cho, 2006; Murray et al., 2010; Park et al., 2006; Shin et al., 2006; Sreenath et al., 2008; Tsai et al., 2008), many biological oscillators employ coupled feedback structures, as observed in eukaryotic cell cycle (Pomerening et al., 2005), circadian clocks (Lee et al., 2000), and the p53-Mdm2 oscillator (Harris and Levine, 2005). Generally speaking, the presence of positive feedback combined with negative feedback increases adaptability to various stimuli and creates greater frequency tunability over a wider stimulus range than a simple negative feedback structure, while maintaining a constant oscillation amplitude (Tian et al., 2009; Tsai et al., 2008). Layers 2 and 3 of the sensory cortex also requires this functional characteristic (i.e., a high degree of adaptability to stimuli), as they are the major targets of top-down input from higher-order cortex and have a central role in sensory processing. Thus, high-frequency tunability by top-down input would be preferable for the sensory cortex, to increase communication diversity and allow selective communication with other brain regions for top-down-influenced (i.e., context-dependent) sensory processing. Notably, the interlinked positive and negative feedback (IPNF) structure among VIP INs, SST INs, and PCs satisfy the structural prerequisite for high adaptability to top-down input.
-
-## The Interlinked Positive and Negative Feedback Structure of VIP-SST-PC Enables Frequency Modulation with a Constant Amplitude
-
-We were intrigued by the presence of the IPNF structure in layers 2 and 3 of the sensory cortex because this structure has never been reported in neuronal networks. Integrating positive feedback, PF_SST-VIP, with the negative feedback structure, NF_PC-SST, that we found likely to generate the beta oscillation might then allow frequency tuning of this oscillation in response to top-down stimuli. Because diverse responses can arise from the same structure depending on its context, here we wanted to assess the adaptability of the IPNF structure to varying top-down stimuli: is it able to respond to a broad range of such stimuli and, if so, which aspects of the network contribute to this ability. We hypothesized that, to have high adaptability, the IPNF structure should first maintain (but modulate) the intrinsic oscillatory behavior of NF_PC-SST over wide top-down input strengths. To investigate, we first explored the importance of the feedback
-
-PF_SST-VIP. We examined under what conditions the population activity of the PCs exhibits oscillatory behavior (i.e., rhythmic mode) versus asynchronous behavior (i.e., asynchronous mode) by varying Pcon_VIP→SST, Pcon_SST→VIP, and top-down input strength (left). We obtained the rhythmic mode boundary surface, which is defined as an upper limit of parameter combinations (Pcon_VIP→SST, Pcon_SST→VIP, and top-down input strength) that generated the rhythmic mode (middle). Rhythmic mode boundaries between top-down input strength and Pcon_VIP→SST at different Pcon_SST→VIP are compared (middle up). The color of each voxel indicates whether the particular parameter combination is designated as rhythmic mode (red) or asynchronous mode (blue). By summing the status of each voxel (either rhythmic mode or asynchronous mode) and averaging over all Pcon_SST→VIP value, the average rhythmic mode boundary over Pcon_SST→VIP was obtained (right). The color code represents the relative abundance of the number of times each voxel had rhythmic mode status over Pcon_SST→VIP. Shaded box indicates the range of Pcon_VIP→SST that the rhythmic mode maintains over the wide top-down stimuli (right).
-
-(B) An example illustration of calculating the frequency modulation tendency (FMT) of the IPNF structure (left). The FMT of the IPNF structure with particular Pcon_VIP→SST and Pcon_SST→VIP was examined (right up). Within the Pcon_SST→VIP range of 0.6~0.9, the FMT exhibited a bell-shaped change over Pcon_VIP→SST (right bottom). The pink line indicates the optimal Pcon_VIP→SST that maximizes the FMT of the IPNF structure.
-
-(C) Modulation of the oscillation frequency over increasing Pcon_SST→VIP and top-down input strengths, with a fixed Pcon_VIP→SST of 0.12, is plotted (left). The oscillation frequency modulates in a stepwise manner over the top-down input increment. Example evolution of the spike-time histogram of PCs under different top-down input strengths is plotted (right).
-
-(D) The FMT of the IPNF structure increased linearly with increasing Pcon_SST→VIP. The pink line indicates the optimal Pcon_SST→VIP that maximizes the FMT.
-
-(E) Firing rates of PCs increase as the strength of top-down input increases.
-
-(F) IPNF structure provides a constant oscillation amplitude and the oscillation frequency varies along with top-down input strengths. Data are represented as box-and-whisker plots.
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-strength of the positive feedback (PF), PF_{SST-VIP} module, by changing connectivity strengths of the PF_{SST-VIP} (i.e. Pcon_{VIP→SST} and Pcon_{SST→VIP}) and strengths of top-down input and then assessing the impact of such changes by using numerical simulations to determine whether the population of PCs exhibits rhythmic mode under each condition (Figure 2A, left). If the PCs do exhibit such a rhythmic mode, we further examined the frequency values (see Method Details). One goal of exploring the effect of changes in these parameter values was to understand a surprising experimental observation: there is a distinct disparity of the measured connectivity strengths in PF_{SST-VIP} (weak VIP→SST connectivity strength and strong SST→VIP strength; Pfeffer et al. 2013).
-
-By examining the whole parameter space, we were able to determine the range of PF parameters over which the NF-derived rhythmic mode persists; its boundary was defined as an upper limit of the Pcon_{VIP→SST} and Pcon_{SST→VIP} combinations that maintained the rhythmic mode in response to top-down stimuli (Figure 2A, middle). Intriguingly, we found that the rhythmic mode of NF_{PC-SST} is maintained over a relatively wide top-down input strength only for a low Pcon_{VIP→SST} (i.e. for Pcon_{VIP→SST} < 0.3; Figure 2A, right).
-
-As we identified that the VIP→SST pathway with the specific range of Pcon_{VIP→SST} contributes on maintaining rhythmic mode for wide top-down input, we now investigated the contribution of the SST→VIP pathway in deciding the adaptability of the IPNF structure. As mentioned above, in general, it is likely that, for context-dependent sensory processing, a functional control circuit should display sensitive frequency modulation of PCs to varying top-down stimuli (i.e. high adaptability). To quantitatively explore this, and in particular the contribution of the strength of the SST→VIP pathway to the frequency modulation, we analyzed the actual frequency values that were obtained at the boundary surface (Figure 2A, right). We developed a metric we call the “frequency modulation tendency,” or FMT, to measure the adaptability of the IPNF structure. The FMT of the IPNF structure was calculated by counting the number of different frequency values that appear over different top-down input strengths at particular Pcon_{SST→VIP} (Figures 2B, left, and S3; see Method Details). Thus, a high FMT can be interpreted as a high “top-down stimuli-to-unique frequency” mapping ability. We investigated how the FMT varies as the Pcon_{SST→VIP} changes and searched for optimal Pcon_{SST→VIP} that resulted in maximum FMT. While modulating Pcon_{SST→VIP}, we confined the analysis space to Pcon_{VIP→SST} < 0.3 to maintain the rhythmic mode (see above). We found that the FMT of the IPNF structure is determined by the balance between Pcon_{VIP→SST} and Pcon_{SST→VIP} (Figure 2B, right top). Our results (Figures 2B--2D) imply that the relatively weak connectivity strength of the VIP→SST pathway and the relatively strong connectivity strength of the SST→VIP pathway, in terms of connection probability, are the conditions for maximizing the frequency modulation capability of the IPNF structure. We plotted some of the example evolution of the spike-time histogram of PCs at Pcon_{VIP→SST} = 0.12 and Pcon_{VIP→SST} = 0.8 (Figure 2C). Oscillation frequency modulated from the peak frequency of NF_{PC-SST} to lower frequency in a stepwise manner under increasing top-down input strength (Figure 2C). Ultimately, we picked Pcon_{VIP→SST} = 0.12 and Pcon_{SST→VIP} = 0.8 as the optimal Pcon to accomplish high FMT of the IPNF structure (plotted with a pink line in Figures 2B, right bottom, and 2D).
-
-Under the tuned Pcons over the pathways for the maximum frequency tunability, other characteristics of the neuronal population activities exposed by the IPNF structure were examined. As top-down input to VIP INs was increased, the mean firing rates of PCs increased as previously reported (Lee et al. 2013; Figure 2E). Furthermore, the IPNF structure enabled the adjustment of the oscillation frequency while maintaining the amplitude of the oscillation approximately constant, which is an intriguing characteristic caused by the VIP INs recruiting top-down inputs (Figure 2F). Such a characteristic plays a crucial role in allowing slow oscillations to form reliable and well-controlled CFC with fast oscillations; this is discussed in more detail later.
-
-### The Lack of Self-Inhibition in SST and VIP Interneurons Enables Flexible Frequency Modulation
-
-One notable difference between the SST INs, VIP INs, and PV INs is their self-inhibition preference: there are strong self-inhibitory connections among PV INs, but the opposite is true for the SST INs and VIP INs (Lee et al. 2013, Pfeffer et al. 2013). In the context of the previously studied negative feedback loop involving PV INs and PCs (NF_{PC-PV}), which is ubiquitously found in all brain regions and known to typically encode sensory input, several studies reported on the phenomenological attributes of strong self-inhibition on PV INs (Bartos et al. 2007, Buzsáki and Wang, 2012, Deleuze et al. 2014): inclusion of self-inhibition connections among PV INs in NF_{PC-PV} provides more precise control over the activity of the PV INs, resulting in generation of highly synchronized gamma oscillations. Because such oscillations become more vulnerable to noise as the frequency increases, high firing synchrony of PV INs would be desirable for gamma oscillations to ensure their reliability of information transmission within and between brain regions. However, no study has yet suggested functional consequences—and advantages, if any—due to SST INs and VIP INs avoiding self-inhibition connections.
-
-To determine the ramifications of the weak self-inhibition preferences of SST INs and VIP INs, we used our FMT metric (see above): we increased Pcon_{SST→SST} and Pcon_{VIP→VIP}, respectively (Figures 3A and 3C) and determined how that changed the IPNF structure's response to various top-down input strengths (see Method Details). Overall, we found that increasing self-inhibition resulted in significant impairment of FMT (Figures 3B, 3D, and S4). As an example, as we increased Pcon_{SST→SST}, the FMT of the IPNF structure declined dramatically (Figure 3B). In sum, the IPNF circuit's activity is differentially sensitivity to inclusion of self-inhibition connections to the SST INs and VIP INs (i.e. there are different minimum strengths of self-inhibition required to observe significant effects); however, their effects are qualitatively similar: they both result in a reduced FMT of the IPNF structure. These results thus provide an explanation for the experimentally observed lack of self-inhibitory connections: self-inhibition is lacking to maximize the FMT of the IPNF structure. Therefore, in the model, we set the optimal
-
-OPEN ACCESS
-
-CellPress
-
-![img-13.jpeg](img-13.jpeg)
-A
-
-![img-14.jpeg](img-14.jpeg)
-B
-
-C
-![img-15.jpeg](img-15.jpeg)
-(A) Schematic of the IPNF structure, highlighting possible self-inhibition of SST interneurons (INs). The strength of the self-inhibition was determined by the value of  $\mathsf{Pcon}_{\mathsf{SST}\rightarrow \mathsf{SST}}$
-
-![img-16.jpeg](img-16.jpeg)
-D
-Figure 3. Effect of Increasing Self-Inhibition Strength in SST and VIP Interneurons on Determining the Frequency Modulation Tendency of the IPNF Structure
-
-Figure 3. Effect of Increasing Self-Inhibition Strength in SST and VIP Interneurons on Determining the Frequency Modulation Tendency of the IPNF Structure
-
-(A) As a result of the IPNF structure, highlighting possible self-inhibition of SST interneurons (INs). The strength of the self-inhibition was determined by the value of  $\mathsf{Pcon}_{\mathsf{SST}\rightarrow \mathsf{SST}}$
-(B) As  $\mathsf{Pcon}_{\mathsf{SST}\rightarrow \mathsf{SST}}$  increases, the population activity of the PCs increasingly remains at the inherent characteristic peak frequency generated by the  $\mathsf{NF}_{\mathsf{PC - SST}}$  which leads to a decrease in the FMT of the IPNF structure. Optimal  $\mathsf{Pcon}_{\mathsf{SST}\rightarrow \mathsf{SST}}$  value that provides the maximum FMT is plotted with pink line.
-(C) Schematic of the IPNF structure, highlighting possible self-inhibition of VIP INs. The strength of the self-inhibition was controlled by varying  $\mathsf{Pcon}_{\mathsf{VIP}\rightarrow \mathsf{VIP}}$
-(D) As the  $\mathsf{Pcon}_{\mathsf{VIP}\rightarrow \mathsf{VIP}}$  increases, a larger  $\mathsf{Pcon}_{\mathsf{VIP}\rightarrow \mathsf{SST}}$  is required (turquoise) to maximize FMT of the IPNF structure. However, increasing  $\mathsf{Pcon}_{\mathsf{VIP}\rightarrow \mathsf{SST}}$  eventually reduces the FMT of the IPNF structure (black), which was shown in our previous result (Figure 2B, right bottom). Optimal  $\mathsf{Pcon}_{\mathsf{VIP}\rightarrow \mathsf{VIP}}$  value that provides the maximum FMT is plotted with pink line. Data are represented as box-and-whisker plots.
-
-Pcon of the SST  $\rightarrow$  SST and VIP  $\rightarrow$  VIP pathway to zero, as they provide the maximum frequency modulation capability to the IPNF structure.
-
-# Incorporation of Bottom-Up Influences by PV INs
-
-So far, we identified the IPNF structure as the core structure for top-down-mediated frequency modulation of the slow oscillations observed in layers 2 and 3. However, another factor may affect the FMT of the IPNF structure: the PV INs actually form a negative feedback loop with PCs and thus deliver bottom-up influences to the PCs (Figure 4A, left). So, unlike the above simplified model where the activity of PCs was solely influenced by SST INs, here (and in actuality) the PCs receive influences from PV INs as well, and thus the FMT of the IPNF structure is likely affected by inclusion of the PV INs.
-
-Mechanistically, previous experiments found that gamma oscillations of the PV INs are controlled by the top-down-mediated slow oscillations (Bastos et al., 2015; Fries, 2015), suggesting that the FMT of the IPNF should remain high with inclusion of PV INs. To unravel the specific conditions under which PV INs meaningfully contribute to the overall circuit function for sensory processing, we thus analyzed an extended model, which included PV INs in the IPNF structure (Figure 4A, left). Specifically, we first examined how inclusion of the PV INs affects the FMT of the IPNF structure. Increases in the top-down input to the VIP INs reduce the activity of the SST INs, which in turn release the PV INs from inhibition by the SST INs. This decrement in SST INs activity allows the PV INs to start influencing the activity of PCs and indeed become the dominant population that governs the PCs' activity. We named
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN
-
-ACCESS
-
-CellPress
-
-![img-17.jpeg](img-17.jpeg)
-A
-
-![img-18.jpeg](img-18.jpeg)
-
-B
-Figure 4. Variation in the Frequency Modulation Tendency of the IPNF Structure by Inclusion of SST  $\rightarrow$  PV Pathway
-![img-19.jpeg](img-19.jpeg)
-(A) Schematic of the whole circuit (left). Increases in the top-down input to the VIP INs reduces the activity of the SST INs, which in turn releases the PV INs from inhibition by the SST INs. This decrease in the activity of the SST INs eventually causes the PV INs to become the dominant population that governs the PCs' activity and mediates state transition (right).
-
-![img-20.jpeg](img-20.jpeg)
-(B) Variation in the FMT of the IPNF structure when it is in the SST-dominated state, as a function of the strength of the SST  $\rightarrow$  PV linkage, controlled by increasing  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$ . The transition to the PV-dominated state with high-frequency oscillations occurs as a function both of  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  and of the strength of top-down input (left). The FMT of the IPNF structure only increases with  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  up to a critical  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  value of 0.5 (right). The pink line indicates the optimal  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  that maximizes the FMT. Data are represented as box-and-whisker plots.
-
-this phenomenon a "state transition" from "SST-dominated state" to "PV-dominated state" (Figure 4A, right). This gradual shift of PCs' activity dominancy eventually affects the FMT of the IPNF structure. Because the SST  $\rightarrow$  PV pathway most directly controls the activity of PV INs, we examined changes in the FMT of the IPNF structure due to modulation of  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$ . Intriguingly, we found that excess value of  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  is not functional. That is, although increasing  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  to 0.5 increases the overall frequency tunability, when  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}}$  exceeds this value, it no longer affects the frequency tunability of the IPNF structure (Figure 4B, left), because increased inhibition from the VIP INs to the SST INs caused the activities of the SST INs to decrease to a level that  $NF_{\text{PC-SST}}$  could no longer sustain the SST-dominated oscillations. We thus chose  $P_{\text{con}_{\text{SST}} \rightarrow \text{PV}} = 0.5$  as the optimal Pcon to carry out the frequency modulation process (plotted with a pink line in Figure 4B, right). In summary, we built a model
-
-that determines the adaptability of the circuit with taking both top-down and bottom-up influences into account.
-
-# Top-Down-Mediated Slow Oscillations Control Bottom-Up-Mediated Fast Oscillations via Precisely Tuned
-
-# Synaptic Connectivity
-
-Now that we have created a model whose architecture is derived from experiments, with connectivity strengths, in terms of connection probability, optimized to have high adaptability to top-down inputs (Figure 5A), we wanted to use the extended model to better understand experimentally observed CFC, i.e., the ability of slow oscillations to affect fast ones. We examined spike rasters that reflect population-level activity of the four neuronal populations under five specific top-down input strengths. The PCs, SST INs, and VIP INs exhibited a global oscillatory behavior where the strength of top-down input determines the unique oscillation frequency of the PCs' firing activity
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN ACCESS
-
-CellPress
-
-![img-21.jpeg](img-21.jpeg)
-A
-
-![img-22.jpeg](img-22.jpeg)
-B
-
-![img-23.jpeg](img-23.jpeg)
-C
-Figure 5. The Activity Profiles of Four Neuronal Classes
-
-(A) Diagram of the circuit, with the optimal connectivity strength (in terms of Pcon) of each pathway, obtained by the simulation analysis, to maximize the FMT of the IPNF structure (i.e., high adoptability to top-down input).
-(B) Spike rasters, reflecting ensemble activity of the four neuronal populations, as a function of different top-down input strengths. During the SST-dominated state, PCs, SST INs, and VIP INs show synchronized population activity, where their oscillation frequencies decrease along with the increase of top-down input. When top-down input increases to the level where SST INs can no longer control PV INs, PV INs become a dominant IN population that controls the firing pattern of PCs.
-(C) The strength of phase-amplitude coupling (PAC) is quantified for the PCs' oscillatory activities that arise at a top-down input strength of 40 spikes/s, 70 spikes/s, and 100 spikes/s.
-(D) Quantification of the change of the PAC strength along with the strength of the SST  $\rightarrow$  PV pathway.
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN
-
-ACCESS
-
-CellPress
-
-![img-24.jpeg](img-24.jpeg)
-A
-
-![img-25.jpeg](img-25.jpeg)
-B
-
-![img-26.jpeg](img-26.jpeg)
-C
-Figure 5B). Most importantly, the firing pattern of PV INs—and its subsequent influence on the PCs—was controlled by the activity of SST INs mediated by top-down input through the SST  $\rightarrow$  PV pathway. As a result, the CFC appeared as the top-down input strength to VIP INs was increased (40 spikes/s to 70 spikes/s and 100 spikes/s). We explored this CFC in more detail by quantifying the strength of phase-amplitude coupling (PAC) (see Method Details), which experimentally is the most widely observed type of CFC between slow and fast oscillations (Hyafil et al., 2015). We quantified the PAC strength of PCs' oscillatory activities in Figure 5B (via top-down input strength of 40 spikes/s, 70 spikes/s, and 100 spikes/s). As the top-down input strength increased, we observed a phase shift of strong PAC from  $\beta/\gamma$  to  $\alpha/\gamma$  to  $\theta/\gamma$  (Figure 5C). Finally, because our analysis highlighted the critical role of SST activity in controlling PV activity, we explored this more by altering the  $\mathrm{Pcon}_{\mathrm{SST}\rightarrow \mathrm{PV}}$  and investigating its effect on PAC (Figure 5D). Indeed, the SST-PV coupling strength played a critical role in facilitating the PAC: the weak  $\mathrm{Pcon}_{\mathrm{SST}\rightarrow \mathrm{PV}}$  produced weak PCA (Figure 5D, top) whereas the  $\mathrm{Pcon}_{\mathrm{SST}\rightarrow \mathrm{PV}}$  of 0.5, which we chose as the optimal value to maintain high FMT of the IPNF, also ensured strong PAC (Figure 5D, bottom). In summary, although a number of synaptic architectures were previously suggested for generation of PAC (Hyafil et al., 2015), none considered the role of SST  $\rightarrow$  PV pathway, which we find plays a dominant role.
-
-Regulation of oscillation amplitude during frequency modulation is another important feature for brain function. In particular, co-modulation of amplitude and frequency has been widely
-
-# Figure 6. Connectivity Strengths based on Theoretical Model Simulations and Experimental Recordings
-
-(A) The optimal Pcon values for each pathway in the circuit, obtained by the simulation analysis, under the hypothesis that, for optimal performance, the circuit should provide maximum frequency modulation tendency.
-(B) Estimated mean unitary postsynaptic charge (uPSQ) (the time integral of unitary postsynaptic current) of the synaptic connections among the four different neuronal classes.
-(C) Theoretical INC values obtained by multiplying Pcon of (A) and mean uPSQ of (B).
-(D) Experimentally measured INC values in the visual cortex layers 2 and 3 (values adapted from Figure 7A in Pfeffer et al. 2013). It can be seen that the INC values over the pathways are similar between theoretically obtained values and experimental values. This result is thus consistent with the hypothesis that, in vivo, synaptic connectivity strengths in the pathways within the circuit have evolved to the optimal values that not only provide high adaptability to the top-down input but also provide stable CFC between sensory information (i.e., top-down command and bottom-up sensory stimuli).
-
-observed during frequency modulation in fast oscillations (i.e., gamma range; Jadi and Sejnowski, 2014). However, interest-
-
-ingly, our analysis suggests that the IPNF structure keeps the slow oscillation amplitude approximately constant during frequency modulation, which is an intriguing characteristic caused by the VIP INs recruiting top-down input (Figure 2F). To explore the functional importance of this unique feature, especially in respect to PAC efficiency, we considered a simplified oscillator model (Figure S5; see Method Details). Interestingly, there was superior PAC efficiency when the slow oscillation amplitude was kept constant during frequency modulation (Figure S6). Benefits of this property are discussed below (see Discussion). Taken all together, our analysis provides a circuit-level explanation of the previous experimental observations in terms of a cooperative mechanism arising from interactions between diverse IN classes.
-
-# Link to Previous Experiments
-
-By studying the circuit's dynamic response to top-down input, we discovered that a specific balance of synaptic connectivity strengths (in terms of Pcons; Figure 6A) could yield the rhythmic mode operation for encoding a wide range of top-down input by modulating the frequency of the SST-dominated oscillation in theta to beta range. Because these Pcons were derived by simulation analysis of the model circuit, under the appealing but untested hypothesis that the system was optimized for frequency modulation sensitivity of slow oscillations to top-down input, we wanted to test whether this was actually consistent with experimentally measured synaptic connectivity strengths. Pfeffer et al. (2013) determined the synaptic connectivity
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-strengths between SST INs, VIP INs, and PV INs in the visual cortex layers 2 and 3. They used a measurement called the individual neuronal contribution (INC), which is the product of the Pcon between the pre- and postsynaptic neuronal classes and the average unitary postsynaptic charge (uPSQ) (the time integral of the unitary postsynaptic current) generated by a single presynaptic spike. We estimated the average uPSQ between the pre- and postsynaptic neuronal classes by using previous electrophysiological recordings (Avermann et al. 2012; Figure 6B; see Method Details). By multiplying the Pcon (Figure 6A) and estimated uPSQ (Figure 6B), we represented the synaptic connectivity strength of each pathway obtained by the simulation analysis in terms of the INC value (Figure 6C). We found that the estimated INC values of our model are consistent with the experimental INC values of Pfeffer et al. (2013; Figure 6D), suggesting that our hypothesis that the connectivity properties of the circuit might have organized to perform high-frequency tunability to encode top-down inputs (i.e. high adaptability) is reasonable. In particular, a distinct disparity of the connectivity strengths over the SST→VIP and VIP→SST pathways support the maximum FMT of the IPNF structure for the SST-dominated slow oscillation. Moreover, we found that the experimentally determined INC_{SST→PV} is consistent with our model value, suggesting that top-down and bottom-up influences are properly integrated to perform sensory processing. Moreover, the unique synaptic connectivity strength of INC_{SST→PV} suggests that the brain circuit has evolved to consider the wiring economy for its computational needs and make pertinent (i.e. neither too weak nor unnecessarily strong) synaptic connections. Importantly, taken together, our results suggest that the importance of synaptic connections cannot be determined solely by their strengths, because a certain synaptic connectivity strength has meaning primarily not in isolation but rather as it affects the network's function.
-
-## Discussion
-
-The superficial layers (layers 2 and 3) of the sensory cortex play a central role in sensory processing by receiving and integrating bottom-up and top-down inputs from other layers (within the sensory cortex) and other cortical areas (Harris and Mrsic-Flogel, 2013, Jones and Wise, 1977, Lee et al. 2013, Zhang et al. 2014). In particular, top-down inputs from the higher-order cortex are considered crucial for context-dependent sensory processing (Bastos et al. 2015, Diamond et al. 2008, Harris and Mrsic-Flogel, 2013, Lee et al. 2013, Zhang et al. 2014). Interestingly, synchronized oscillatory firing activities of PCs at various frequencies within the theta to beta range are typically detected in layers 2 and 3 (Bastos et al. 2015, Chen et al. 2017, Michalareas et al. 2016, Womelsdorf et al. 2014), suggesting that distinct oscillation frequencies encode the context-dependent sensory processing. Furthermore, modulations of bottom-up-mediated gamma oscillation by these top-down-mediated slow oscillations are also detected in this area (Bastos et al. 2015, Fries, 2015), suggesting an integration capability of the area. Considering the crucial role of layers 2 and 3 in sensory processing, a circuit-level systematic understanding of these phenomena is of paramount importance. Nonetheless, although the neuronal classes composing this area—and their interconnection properties—have been reported, because they form a complex feedback structure, it had previously not been possible to use this experimental information to understand the ensemble's function.
-
-Throughout this paper, we attempted to explain the physiological regime (i.e. the origin of the observed frequencies and how those frequencies are modulated and combined) in layers 2 and 3 of the sensory cortex. By analyzing the patterns of synaptic connectivity in relation to the response properties of PCs, we found that connectivity patterns with specific connectivity strengths are designed to support a maximum frequency tunability according to the top-down input strength, enabling top-down demands to be encoded in distinct frequency components. The IPNF structure we identify, formed by VIP INs, SST INs, and PCs, is a key frequency modulator for the top-down input, where VIP INs preferentially recruit top-down inputs.
-
-From this analysis, various intriguing experimentally observed connectivity properties could now be rationalized. For instance, we find that the weak connectivity strength of the VIP→SST pathway is required to sustain synchronized oscillatory activity for PCs (Figure 2A, right). Moreover, the strong connectivity strength of the SST→VIP pathway is required to broaden the frequency modulation range to encode top-down inputs (Figure 2D). Our model helps understand the reason for the curious absence of self-inhibition in SST INs and VIP INs: it contributes to achievement of sensitive frequency modulation (Figures 3B and 3D). Moreover, the intermediate connectivity strength of the SST→PV pathway is an optimal value that both maximizes the frequency modulation capability of the IPNF structure among VIP-SST-PCs (Figure 4B) and also ensures stable cross-frequency coupling between top-down-mediated slow oscillations and bottom-up-mediated fast oscillations (Figure 5D). As seen in our extensive simulation results, alteration of even a single pathway can strongly influence the outcome of the circuit (i.e. frequency tunability and integration of slow and fast oscillations), indicating that interactions among neuronal classes should be very specifically tuned for a particular function.
-
-Notably, our study thus adds perspective on how frequency modulation of the slow oscillation occurs. Previously, the frequency modulation of the slow oscillation was mainly considered as a consequence of electrical coupling among the SST INs (Fanselow et al. 2008, Urban-Ciecko and Barth, 2016), which is an intrinsic property, that is, independent of the external stimulus. However, such mechanism was suggested before the synaptic interaction properties of SST INs with neighboring neuronal classes were revealed. Considering the recent experimental findings that SST INs are connected with VIP INs, which are the main recipients of the top-down input, experiments might thus lead one to suppose that the role of synaptic interactions of SST INs with neighboring neuronal classes must now be reconsidered as one attempts to understand top-down influences on the SST-dominated oscillations. Thus, we developed such an integrated approach and identified a synaptic mechanism of the frequency modulation process.
-
-The best-known mechanism of long-range input recruitment to local regional circuits is via PCs, but recent experimental results show long-range projection to various IN classes
-
-(Womelsdorf and Everling, 2015). Determining the precise functional consequences brought about by different IN classes recruiting long-range cortico-cortical inputs has been a major challenge in neuroscience research (Womelsdorf and Everling, 2015). In the case of layers 2 and 3 of the sensory cortex, in contrast to the other two IN classes, VIP INs are the main recipients of top-down input. As an exclusive functional consequence of the VIP INs recruiting long-range inputs, we revealed that the oscillation frequency of the SST-dominated theta to beta range could be adjusted without compromising the oscillation amplitude, which is an extraordinary characteristic. In contrast, as mentioned above, PV INs recruit preferential input from the thalamus to pyramidal-interneuron gamma structure (PING) and thereby modulate oscillation frequency within the gamma range (Jadi and Sejnowski, 2014). During this frequency modulation process, substantial changes in the oscillation amplitude occur as well (Jadi and Sejnowski, 2014). Because co-modulation of amplitude and frequency occurs in the gamma range, why is frequency modulation with a constant amplitude required in the low (i.e. theta to beta) frequency range? We believe it serves to avoid cross-talk. That is, different low-frequency band oscillations are caused by distinct top-down demands and ultimately often control the gamma range oscillation through CFC to carry out diverse cognitive functions (Canolty and Knight, 2010, Schroeder and Lakatos, 2009). For reliable and effective CFC, the low-frequency band oscillations should keep constant amplitudes over a range of frequencies such that diverse top-down information is robustly processed against various disturbances (Figures S5 and S6). Taken together, the IPNF structure and its long-range input recruitment from the higher order cortex to the VIP INs enables the low-frequency band oscillations in theta to beta range to reliably control the gamma oscillations and to further process various cognitive functions by allowing flexible frequency modulation over a constant amplitude.
-
-By providing a quantitative model of this critical brain processes, our model creates a platform to better understand disease processes. In particular, our rhythmic mode boundary surface analysis (Figure 2A, middle) provides a rough disease-relevant map of parameter values: any choice of parameters, from electrophysiological properties of individual neurons to the connection probabilities between different neuronal classes, that move the system across the boundary and destroy the rhythmic mode should result in disease. In principle, using measured cellular-level changes occurring in specific disease processes, one can then use the model to determine how the system's function is altered, and thus, one can start to link specific functional changes to physiologically observed symptoms, leading to a clearer view of the disease and also potentially suggesting new therapeutic approaches (Assmus et al. 2006).
-
-Although it provides an important framework for further studies, we note that our model is incomplete: frequency modulation within gamma range in layers 2 and 3 of the sensory cortex by PV INs was not considered. Although such frequency modulation of gamma range oscillation is also important, as it reflects bottom-up sensory stimulus, it is beyond the scope of this study, which instead was investigating top-down-mediated frequency modulation of slow oscillations. However, a previous modeling study suggested that the frequency of the gamma range oscillation can be regulated by the relative strength of two distinct excitatory pathways to the PV INs (i.e. monosynaptic and disynaptic pathways; Jadi and Sejnowski, 2014). Based on recent experimental results showing that PV INs preferentially receive additional strong excitatory inputs from the thalamus (Cruikshank et al. 2007, Yang et al. 2013), we assume that these strong inputs may mediate the frequency modulation within the gamma range.
-
-Another limitation is that our study is based on numerical investigation. Although the model is well defined and robust, the approach is inherently insufficient to provide a detailed mechanistic-level explanation for the models' dynamic properties. For such insight, future analytic investigation is required, where analytical solutions directly connect the mechanisms and parameters to dynamic properties.
-
-Various feedback structures are ubiquitously observed in different types of biological networks, including gene regulatory networks, molecular networks, and neuronal networks, and are the building blocks that perform distinct functions. A few intriguing cases in which different biological networks share similar feedback structures have been identified, and these feedback structures perform similar functions (Alon, 2006, Milo et al. 2002). This functional similarity raises the possibility that evolution may have converged on similar circuits in different biological networks to perform important signal processing functions (Alon, 2006, Milo et al. 2002). The functional role of the IPNF structure in the brain network has not been reported, making our work the exemplar of a neuronal structure able to modulate oscillation frequency according to top-down demands while maintaining constant amplitude. Although we focused on layers 2 and 3 of the sensory cortex, recent studies suggest that other cortical regions share strikingly commonalities in constituent cell types and their intrinsic properties (Harris and Mrsic-Flogel, 2013, Schröter et al. 2017). Therefore, the IPNF structure may turn out to be a general frequency modulator structure in multiple brain areas.
-
-## Star+ methods
-
-Detailed methods are provided in the online version of this paper and include the following:KEY RESOURCES TABLECONTACT FOR REAGENT AND RESOURCE SHARINGMETHOD DETAILSNetwork modelSynaptic interaction modelingExternal inputsConditions for generating oscillations in NF_{PC-SST} and NF_{PC-PV}Characterization of oscillationsFrequency modulation tendencyQuantification of phase-amplitude couplingQuantification of noise vulnerability of phase-amplitude coupling with respect to amplitude-frequency relationships of slow oscillationsData analysisQUANTIFICATION AND STATISTICAL ANALYSISDATA AND SOFTWARE AVAILABILITY
-
-OPEN ACCESS
-
-CellPress
-
-# SUPPLEMENTAL INFORMATION
-
-Supplemental Information includes six figures and two tables and can be found with this article online at https://doi.org/10.1016/j.celrep.2018.10.029.
-
-# ACKNOWLEDGMENTS
-
-This work was supported by the National Research Foundation of Korea (NRF) grants funded by the Korea Government, the Ministry of Science and ICT (2017R1A2A1A17069642 and 2015M3A9A7067220), and also supported by the Samsung Research Funding Center of Samsung Electronics (SRFC-IT1401-05).
-
-# AUTHOR CONTRIBUTIONS
-
-K.-H.C. designed the project and supervised the research; B.L., D.S., and K.-H.C. performed the modeling and analysis; and B.L., D.S., S.P.G., and K.-H.C. wrote the manuscript.
-
-# DECLARATION OF INTERESTS
-
-The authors declare no competing interests.
-
-Received: January 5, 2018
-
-Revised: May 21, 2018
-
-Accepted: October 3, 2018
-
-Published: November 6, 2018
-
-# REFERENCES
-
-Alon, U. (2006). An Introduction to Systems Biology: Design Principles of Biological Circuits (CRC).
-
-Assmus, H.E., Herwig, R., Cho, K.-H., and Wolkenhauer, O. (2006). Dynamics of biological systems: role of systems biology in medical research. Expert Rev. Mol. Diagn. 6, 891-902.
-
-Avermann, M., Tomm, C., Mateo, C., Gerstner, W., and Petersen, C.C. (2012). Microcircuits of excitatory and inhibitory neurons in layer 2/3 of mouse barrel cortex. J. Neurophysiol. 107, 3116-3134.
-
-Bartos, M., Vida, I., and Jonas, P. (2007). Synaptic mechanisms of synchronized gamma oscillations in inhibitory interneuron networks. Nat. Rev. Neurosci. 8, 45-56.
-
-Basar-Eroglu, C., Schmiedt-Fehr, C., Marbach, S., Brand, A., and Mathes, B. (2008). Altered oscillatory alpha and theta networks in schizophrenia. Brain Res. 1235, 143-152.
-
-Bastos, A.M., Vezoli, J., Bosman, C.A., Schoffelen, J.-M., Oostenveld, R., Dowdall, J.R., De Weerd, P., Kennedy, H., and Fries, P. (2015). Visual areas exert feedforward and feedback influences through distinct frequency channels. Neuron 85, 390-401.
-
-Börgers, C., and Kopell, N. (2003). Synchronization in networks of excitatory and inhibitory neurons with sparse, random connectivity. Neural Comput. 15, 509-538.
-
-Brette, R., and Gerstner, W. (2005). Adaptive exponential integrate-and-fire model as an effective description of neuronal activity. J. Neurophysiol. 94, 3637-3642.
-
-Brunel, N., and Wang, X.-J. (2003). What determines the frequency of fast network oscillations with irregular neural discharges? I. Synaptic dynamics and excitation-inhibition balance. J. Neurophysiol. 90, 415-430.
-
-Bruns, A., and Eckhorn, R. (2004). Task-related coupling from high- to low-frequency signals among visual cortical areas in human subdural recordings. Int. J. Psychophysiol. 51, 97-116.
-
-Buzsaki, G., and Wang, X.-J. (2012). Mechanisms of gamma oscillations. Annu. Rev. Neurosci. 35, 203-225.
-
-Canolty, R.T., and Knight, R.T. (2010). The functional role of cross-frequency coupling. Trends Cogn. Sci. 14, 506-515.
-
-Chen, G., Zhang, Y., Li, X., Zhao, X., Ye, Q., Lin, Y., Tao, H.W., Rasch, M.J., and Zhang, X. (2017). Distinct inhibitory circuits orchestrate cortical beta and gamma band oscillations. Neuron 96, 1403-1418.e6.
-
-Cruikshank, S.J., Lewis, T.J., and Connors, B.W. (2007). Synaptic basis for intense thalamocortical activation of feedforward inhibitory cells in neocortex. Nat. Neurosci. 10, 462-468.
-
-Deleuze, C., Pazienti, A., and Bacci, A. (2014). Autaptic self-inhibition of cortical GABAergic neurons: synaptic narcissism or useful introspection? Curr. Opin. Neurobiol. 26, 64-71.
-
-Diamond, M.E., von Heimendahl, M., Knutsen, P.M., Kleinfeld, D., and Ahissar, E. (2008). 'Where' and 'what' in the whisker sensorimotor system. Nat. Rev. Neurosci. 9, 601-612.
-
-El-Boustani, S., and Sur, M. (2014). Response-dependent dynamics of cell-specific inhibition in cortical networks in vivo. Nat. Commun. 5, 5689.
-
-Engel, A.K., Fries, P., and Singer, W. (2001). Dynamic predictions: oscillations and synchrony in top-down processing. Nat. Rev. Neurosci. 2, 704-716.
-
-Eshaghi, M., Lee, J.H., Zhu, L., Poon, S.Y., Li, J., Cho, K.-H., Chu, Z., Karuturi, R.K.M., and Liu, J. (2010). Genomic binding profiling of the fission yeast stress-activated MAPK Sty1 and the bZIP transcriptional activator Atf1 in response to H2O2. PLoS ONE 5, e11620.
-
-Fanselow, E.E., Richardson, K.A., and Connors, B.W. (2008). Selective, state-dependent activation of somatostatin-expressing inhibitory interneurons in mouse neocortex. J. Neurophysiol. 100, 2640-2652.
-
-Fries, P. (2015). Rhythms for cognition: communication through coherence. Neuron 88, 220-235.
-
-Gentet, L.J., Avermann, M., Matyas, F., Staiger, J.F., and Petersen, C.C. (2010). Membrane potential dynamics of GABAergic neurons in the barrel cortex of behaving mice. Neuron 65, 422-435.
-
-Gouze, J.-L. (1998). Positive and negative circuits in dynamical systems. J. Biol. Syst. 6, 11-15.
-
-Harris, S.L., and Levine, A.J. (2005). The p53 pathway: positive and negative feedback loops. Oncogene 24, 2899-2908.
-
-Harris, K.D., and Mrsic-Flogel, T.D. (2013). Cortical connectivity and sensory coding. Nature 503, 51-58.
-
-Hoffmann, J.H., Meyer, H.-S., Schmitt, A.C., Straehle, J., Weitbrecht, T., Sakmann, B., and Helmstaedter, M. (2015). Synaptic conductance estimates of the connection between local inhibitor interneurons and pyramidal neurons in layer 2/3 of a cortical column. Cereb. Cortex 25, 4415-4429.
-
-Hong, L.E., Summerfelt, A., McMahon, R.P., Thaker, G.K., and Buchanan, R.W. (2004). Gamma/beta oscillation and sensory gating deficit in schizophrenia. Neuroreport 15, 155-159.
-
-Hyafil, A., Giraud, A.-L., Fontolan, L., and Gutkin, B. (2015). Neural cross-frequency coupling: connecting architectures, mechanisms, and functions. Trends Neurosci. 38, 725-740.
-
-Jadi, M.P., and Sejnowski, T.J. (2014). Cortical oscillations arise from contextual interactions that regulate sparse coding. Proc. Natl. Acad. Sci. USA 111, 6780-6785.
-
-Javitt, D.C. (2009). Sensory processing in schizophrenia: neither simple nor intact. Schizophr. Bull. 35, 1059-1064.
-
-Jones, E.G., and Wise, S.P. (1977). Size, laminar and columnar distribution of efferent cells in the sensory-motor cortex of monkeys. J. Comp. Neurol. 175, 391-438.
-
-Karnani, M.M., Jackson, J., Ayzenshtat, I., Tucciarone, J., Manoocheri, K., Snider, W.G., and Yuste, R. (2016). Cooperative subnetworks of molecularly similar interneurons in mouse neocortex. Neuron 90, 86-100.
-
-Kilavik, B.E., Ponce-Alvarez, A., Trachel, R., Confais, J., Takerkart, S., and Riehle, A. (2012). Context-related frequency modulations of macaque motor cortical LFP beta oscillations. Cereb. Cortex 22, 2148-2159.
-
-Kim, J.-R., and Cho, K.-H. (2006). The multi-step phosphorelay mechanism of unorthodox two-component systems in E. coli realizes ultrasensitivity to stimuli while maintaining robustness to noises. Comput. Biol. Chem. 30, 438-444.
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN ACCESS
-CellPress
-
-Kim, D., Kwon, Y.K., and Cho, K.H. (2007). Coupled positive and negative feedback circuits form an essential building block of cellular signaling pathways. BioEssays 29, 85-90.
-
-Kim, J.-R., Shin, D., Jung, S.H., Heslop-Harrison, P., and Cho, K.-H. (2010). A design principle underlying the synchronization of oscillations in cellular systems. J. Cell Sci. 123, 537-543.
-
-Ko, H., Cossell, L., Baragli, C., Antolik, J., Clopath, C., Hofer, S.B., and Mrsic-Flogel, T.D. (2013). The emergence of functional microcircuits in visual cortex. Nature 496, 96-100.
-
-Koh, Y., Shin, K.S., Kim, J.S., Choi, J.-S., Kang, D.-H., Jang, J.H., Cho, K.-H., O'Donnell, B.F., Chung, C.K., and Kwon, J.S. (2011). An MEG study of alpha modulation in patients with schizophrenia and in subjects at high risk of developing psychosis. Schizophr. Res. 126, 36-42.
-
-Lee, K., Loros, J.J., and Dunlap, J.C. (2000). Interconnected feedback loops in the Neurospora circadian system. Science 289, 107-110.
-
-Lee, S., Kruglikov, I., Huang, Z.J., Fishell, G., and Rudy, B. (2013). A disinhibitory circuit mediates motor integration in the somatosensory cortex. Nat. Neurosci. 16, 1662-1670.
-
-Lefort, S., Tomm, C., Floyd Sarria, J.C., and Petersen, C.C. (2009). The excitatory neuronal network of the C2 barrel column in mouse primary somatosensory cortex. Neuron 61, 301-316.
-
-Marco, E.J., Hinkley, L.B., Hill, S.S., and Nagarajan, S.S. (2011). Sensory processing in autism: a review of neurophysiologic findings. Pediatr. Res. 69, 48R-54R.
-
-Michalareas, G., Vezoli, J., van Pelt, S., Schoffelen, J.-M., Kennedy, H., and Fries, P. (2016). Alpha-beta and gamma rhythms subserve feedback and feedforward influences among human visual cortical areas. Neuron 89, 384-397.
-
-Milo, R., Shen-Orr, S., Itzkovitz, S., Kashtan, N., Chklovskii, D., and Alon, U. (2002). Network motifs: simple building blocks of complex networks. Science 298, 824-827.
-
-Murray, P.J., Kang, J.-W., Mirams, G.R., Shin, S.-Y., Byrne, H.M., Maini, P.K., and Cho, K.-H. (2010). Modelling spatially regulated β-catenin dynamics and invasion in intestinal crypts. Biophys. J. 99, 716-725.
-
-Neske, G.T., Patrick, S.L., and Connors, B.W. (2015). Contributions of diverse excitatory and inhibitory neurons to recurrent network activity in cerebral cortex. J. Neurosci. 35, 1089-1105.
-
-Park, S.G., Lee, T., Kang, H.Y., Park, K., Cho, K.-H., and Jung, G. (2006). The influence of the signal dynamics of activated form of IKK on NF-kappaB and anti-apoptotic gene expressions: a systems biology approach. FEBS Lett. 580, 822-830.
-
-Pfeffer, C.K., Xue, M., He, M., Huang, Z.J., and Scanziani, M. (2013). Inhibition of inhibition in visual cortex: the logic of connections between molecularly distinct interneurons. Nat. Neurosci. 16, 1068-1076.
-
-Pi, H.-J., Hangya, B., Kvitsiani, D., Sanders, J.I., Huang, Z.J., and Kepecs, A. (2013). Cortical interneurons that specialize in disinhibitory control. Nature 503, 521-524.
-
-Pomerening, J.R., Kim, S.Y., and Ferrell, J.E., Jr. (2005). Systems-level dissection of the cell-cycle oscillator: bypassing positive feedback produces damped oscillations. Cell 122, 565-578.
-
-Prill, R.J., Iglesias, P.A., and Levchenko, A. (2005). Dynamic properties of network motifs contribute to biological network organization. PLoS Biol. 3, e343.
-
-Rickert, J., Oliveira, S.C., Vaadia, E., Aertsen, A., Rotter, S., and Mehring, C. (2005). Encoding of movement direction in different frequency ranges of motor cortical local field potentials. J. Neurosci. 25, 8815-8824.
-
-Schroeder, C.E., and Lakatos, P. (2009). Low-frequency neuronal oscillations as instruments of sensory selection. Trends Neurosci. 32, 9-18.
-
-Schroter, M., Paulsen, O., and Bullmore, E.T. (2017). Micro-connectomics: probing the organization of neuronal networks at the cellular scale. Nat. Rev. Neurosci. 18, 131-146.
-
-Shin, D., and Cho, K.-H. (2013). Recurrent connections form a phase-locking neuronal tuner for frequency-dependent selective communication. Sci. Rep. 3, 2519.
-
-Shin, S.-Y., Choo, S.-M., Kim, D., Baek, S.J., Wolkenhauer, O., and Cho, K.-H. (2006). Switching feedback mechanisms realize the dual role of MCIP in the regulation of calcineurin activity. FEBS Lett. 580, 5965-5973.
-
-Sreenath, S.N., Cho, K.-H., and Wellstead, P. (2008). Modelling the dynamics of signalling pathways. Essays Biochem. 45, 1-28.
-
-Tian, X.-J., Zhang, X.-P., Liu, F., and Wang, W. (2009). Interlinking positive and negative feedback loops creates a tunable motif in gene regulatory networks. Phys. Rev. E Stat. Nonlin. Soft Matter Phys. 80, 011926.
-
-Tsai, T.Y.-C., Choi, Y.S., Ma, W., Pomerening, J.R., Tang, C., and Ferrell, J.E., Jr. (2008). Robust, tunable biological oscillations from interlinked positive and negative feedback loops. Science 321, 126-129.
-
-Urban-Ciecko, J., and Barth, A.L. (2016). Somatostatin-expressing neurons in cortical networks. Nat. Rev. Neurosci. 17, 401-409.
-
-van Atteveldt, N., Murray, M.M., Thut, G., and Schroeder, C.E. (2014). Multisensory integration: flexible use of general operations. Neuron 81, 1240-1253.
-
-Voytek, B., Canolty, R.T., Shestyuk, A., Crone, N.E., Parvizi, J., and Knight, R.T. (2010). Shifts in gamma phase-amplitude coupling frequency from theta to alpha over posterior cortex during visual tasks. Front. Hum. Neurosci. 4, 191.
-
-Wilson, H.R., and Cowan, J.D. (1972). Excitatory and inhibitory interactions in localized populations of model neurons. Biophys. J. 12, 1-24.
-
-Womelsdorf, T., and Everling, S. (2015). Long-range attention networks: circuit motifs underlying endogenously controlled stimulus selection. Trends Neurosci. 38, 682-700.
-
-Womelsdorf, T., Valiente, T.A., Sahin, N.T., Miller, K.J., and Tiesinga, P. (2014). Dynamic circuit motifs underlying rhythmic gain control, gating and integration. Nat. Neurosci. 17, 1031-1039.
-
-Yang, W., Carrasquillo, Y., Hooks, B.M., Nerbonne, J.M., and Burkhalter, A. (2013). Distinct balance of excitation and inhibition in an interareal feedforward and feedback circuit of mouse visual cortex. J. Neurosci. 33, 17373-17384.
-
-Zhang, S., Xu, M., Kamigaki, T., Hoang Do, J.P., Chang, W.-C., Jenvay, S., Miyamichi, K., Luo, L., and Dan, Y. (2014). Selective attention. Long-range and local circuits for top-down modulation of visual cortex processing. Science 345, 660-665.
-
-Cell Reports 25, 1548-1560, November 6, 2018
-
-OPEN ACCESS
-
-CellPress
-
-# STAR\*METHODS
-
-# KEY RESOURCES TABLE
-
-|  REAGENT or RESOURCE | SOURCE | IDENTIFIER  |
+|  단 계 | 분 야 | 과 목 명  |
 | --- | --- | --- |
-|  Deposited Data |  |   |
-|  MATLAB code and data used in this study | This paper | http://sbie.kaist.ac.kr/software  |
-|  Software and Algorithms |  |   |
-|  MATLAB R2014a | MathWorks | https://www.mathworks.com/; RRID: SCR_001622  |
+|  교양과정 | 교 양 | 국 어  |
 
-# CONTACT FOR REAGENT AND RESOURCE SHARING
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 국어학 | 가. 국어에 대한 이해 | 1. 언어로서의 국어 2. 국어의 언어적 특징 등 |   |
+|   |  나. 훈민정음과 한글에 대한 이해 |   |   |
+|   |  다. 표준어와 방언 |   |   |
+|   |  라. 언어예절 |   |   |
+|   |  마. 올바른 국어 사용 | 1. 어휘(고유어, 한자어) 2. 관용표현 3. 조사, 어미 4. 수식어와 피수식어 5. 문장성분 간의 호응 등  |   |
+|  2. 고전문학 | 가. 총론 | 1. 한국문학의 범위와 영역 |   |
+|   |   |  2. 한국문학의 전개  |   |
+|   |   |  3. 한국문학의 특징  |   |
+|   |  나. 고전시가 | 1. 고대가요의 세계  |   |
+|   |   |  2. 향가의 성격과 주요 작품 세계  |   |
+|   |   |  3. 고려속요의 성격과 주요 작품 세계 4. 경기체가의 성격과 주요 작품 세계  |   |
 
-Further information and requests for resources should be directed to and will be fulfilled by the Lead Contact, Kwang-Hyun Cho (ckh@kaist.ac.kr)
+|   |  | 5. 약장의 성격과 주요 작품 세계 |   |
+| --- | --- | --- | --- |
+|   |  | 6. 시조의 특징과 흐름 |   |
+|   |  | 7. 가사의 유형별 이해 |   |
+|   | 다. 고전산문 | 1. 국문소설의 형성과 전개 |   |
+|   |  | 2. 판소리계소설의 현실인식 |   |
+|   |  | 3. 소설 외의 산문문학 |   |
+|   | 라. 한문학 | 1. 서정한시의 주요 작품 세계 |   |
+|   |  | 2. 서사한시의 주요 작품 세계 |   |
+|   |  | 3. 한문소설의 주요 작품 세계 |   |
+|   |  | 4. 기타 산문문학 |   |
+|   | 마. 구비문학 | 1. 설화의 특징과 갈래 |   |
+|   |  | 2. 민요의 특징과 갈래 |   |
+|   |  | 3. 무가의 특징과 주요 서사무가 |   |
+|   |  | 4. 판소리의 특징과 구성 요소 |   |
+|   |  | 5. 민속극의 특징과 작품 세계 |   |
+|   |  | 6. 속담의 특징과 유형 |   |
+|   |  | 7. 수수께끼의 특징과 유형 |   |
+|  3. 현대문학 | 가. 현대문학의 이해 | 1. 현대문학의 범위 |   |
 
-# METHOD DETAILS
+|   |  | 2. 현대문학의 갈래와 개념  |
+| --- | --- | --- |
+|   |  | 3. 한국 현대문학의 흐름  |
+|   | 나. 현대시 | 1. 한국 현대시의 특징  |
+|   |   | 2. 한국 현대시의 흐름  |
+|   |   | 3. 한국 현대시 주요 작품 이해  |
+|   | 다. 현대소설 | 1. 한국 현대소설의 특징  |
+|   |   | 2. 한국 현대소설의 흐름  |
+|   |   | 3. 한국 현대소설 주요 작품이해  |
+|   | 라. 현대수필 | 1. 한국 현대수필의 특징  |
+|   |   | 2. 한국 현대수필의 흐름  |
+|   |   | 3. 한국 현대수필 주요 작품이해  |
+|   | 마. 현대희곡 | 1. 한국 현대희곡의 특징  |
+|   |   | 2. 한국 현대희곡의 흐름  |
+|   |   | 3. 한국 현대희곡 주요 작품이해  |
 
-# Network model
+# 시험 문제 예시
 
-The network model was constructed with four neuronal classes (PCs, PV INs, SST INs, and VIP INs). A total of 1600 neurons were used to describe the network, divided into 1200 PCs, 160 PV INs, 120 SST INs, and 120 VIP INs. The number of neurons in each class were chosen by following experimentally determined values (Gentet et al., 2010; Lefort et al., 2009). All neurons were described by the conductance-based adaptive exponential integrate and fire model (AdEx) (Brette and Gerstner, 2005). The membrane potential  $V_{m,i}$  of neuron  $i$  was described with the following equation
+1. 문학을 효용의 측면에서 기술한 것은?
 
-$$
-\begin{array}{l} C \frac {d V _ {m , i}}{d T} = - g _ {i} \left(V _ {m, i} - E _ {i}\right) + g _ {i} \Delta_ {T} e ^ {\left(\frac {V _ {m , i} - V _ {T}}{\Delta_ {T}}\right)} - w _ {a d} - g _ {P C} \left(V _ {m, i} - E _ {s y n, e}\right) - g _ {P V} \left(V _ {m, i} - E _ {s y n, i}\right) - g _ {S S T} \left(V _ {m, i} - E _ {s y n, i}\right) \\ - g _ {V I P} \left(V _ {m, i} - E _ {s y n, i}\right), \quad i \in [ 1 - 1 6 0 0 ] \\ \end{array}
-$$
+① 문학은 감정의 카타르시스를 가져온다.
+② 개연성이 문학의 허구성을 정당화한다.
+③ 문학은 실제 생활과는 다른 새로운 세계를 구축한다.
+④ 문학은 작가의 독특한 사상과 감정과 개성을 재구성한다.
 
-where  $V_{m,i}, i \in [1 - 1200]$ ,  $V_{m,i}, i \in [1 - 1360]$ ,  $V_{m,i}, i \in [1361 - 1480]$ ,  $V_{m,i}, i \in [1481 - 1600]$  correspond to membrane potential of PCs, PV INs, SST INs and VIP INs population, respectively. The adaptation current  $w_{ad}$  was described by
+[정답] ①
 
-$$
-\tau_ {w _ {a d}} \frac {d w _ {a d}}{d T} = a (V _ {m, i} - E _ {i}) - w _ {a d}
-$$
+2. 김만중이 《서포만필(西浦漫筆)》에서 기술한 '동방(우리나라)의 이소(離騷)'가 아닌 것은?
 
-where  $\tau_{w_{ad}}$  is the time constant of the adaptation of a neuron and  $a$  is the adaptation parameter. When the membrane potential  $V_{m}$  reaches the spike threshold  $V_{T}$ , a spike is emitted, and  $V_{m}$  is reset to the resting membrane potential  $V_{rest}$ , whereas  $w_{ad}$  is incremented by an amount  $b$ . Experimentally determined values for electrophysiological properties were used to represent the class-specific neurons (see Table S1) (El-Boustani and Sur, 2014; Ko et al., 2013; Neske et al., 2015). Respect to the adaptation current,  $a$  and  $b$  for PC, SST, VIP class were set as 2 nS, 2 nS, -1 nS and 4 pA, 4 pA, 19 pA, respectively.  $\tau_{w_{ad}}$  was set to 120 ms for PC, SST, and VIP. For PV class, the adaptation current was set to zero as the PV class shows weak adaptation (Pfeffer et al., 2013).
+① 관동별곡 ② 사미인곡 ③ 성산별곡 ④ 속미인곡
 
-# Synaptic interaction modeling
+[정답] ③
 
-Experimentally recorded average unitary postsynaptic potential (uPSP) amplitudes and kinetics (Avermann et al., 2012; Neske et al., 2015) were used to estimate the synaptic properties between the pre- and postsynaptic neuronal populations. The synaptic conductance profile  $g_{syn}(t)$  was modeled as a sum of two exponentials, one for rising and the other for the decaying phase with the time constant  $\tau_{rise}$  and  $\tau_{decay}$ . Minimization of the mean square error between the estimated uPSP and the experimentally determined uPSP served as a cost function to optimize the synaptic parameters ( $g_{syn,max}$ ,  $\tau_{rise}$ ,  $\tau_{decay}$ ) (Hoffmann et al., 2015). The estimated synaptic parameters are summarized in Table S2. The conductance changes by arrival of the  $j^{\text{th}}$  spike from the presynaptic input stream  $S$  was described by
+3. 한국 모더니즘 시문학에 대한 설명으로 바른 것은?
 
-$$
-g _ {s y n} (t) = \sum_ {j = 1} ^ {n} \left(g _ {s y n, m a x} \times N \times \left(\exp \left(- \frac {t - t _ {j}}{\tau_ {d e c a y}}\right) - \exp \left(- \frac {t - t _ {j}}{\tau_ {r i s e}}\right)\right)\right), \quad S = [ t _ {1}, t _ {2}, \dots , t _ {n} ]
-$$
+① 시의 음악성을 중시한다.
+② 주정적(主情的) 경향을 띤다.
+③ 인간 생명의 역사와 전통을 발견하고자 한다.
+④ 인간의 감정보다 감각적 표현에 관심을 기울인다.
 
-The normalization factor  $N$  ensures that  $g_{syn}$  is equals to  $g_{syn,max}$  at  $t = t_{peak}$  where  $t_{peak}$  and  $N$  were described by
+[정답] ④
 
-$$
-t _ {p e a k} = t _ {i} + \frac {\tau_ {d e c a y} \tau_ {r i s e}}{\tau_ {d e c a y} - \tau_ {r i s e}} \ln \left(\frac {\tau_ {d e c a y}}{\tau_ {r i s e}}\right).
-$$
+4. 1920년대의 소설에 대한 설명으로 바른 것은?
 
-Cell Reports 25, 1548-1560.e1-e3, November 6, 2018
+① 조선 재래의 토속적이고 주술적인 세계를 많이 그린다.
+② 당대의 사회현실에 대해 많은 관심을 기울이기 시작한다.
+③ 브나로드 운동의 전개에 따른 농민문학이 많이 창작된다.
+④ 자연과 결합된 인간의 본능과 가난의 세계를 그리기 시작한다.
 
-The unitary postsynaptic current (uPSC) and resultant unitary postsynaptic charge (uPSQ, the time integral of the uPSC) evoke by single presynaptic spike were described by$$I_{syn}(t) = g_{syn}(t)\left({V_{m,i} - E_{syn}} \right),$$$Q_{syn} = \sum\limits_{I}{I_{syn}(t)}$$which are summarized in Table S2. The connectivity specificity of each neuronal class as a postsynaptic population was described by setting the synaptic conductance g_{syn} of unwired neuronal classes to zero as follows: g_{VIP} = 0 for i∈[1- 1200], g_{VIP} = 0 for i∈[1201- 1360], g_{SST} = g_{PV} = 0 for i∈[1361- 1480], and g_{PC} = g_{VIP} = g_{PV} = 0 for i∈[1481- 1600]; thus, the unwired neuronal classes do not influence the V_{m} changes of that neuronal class. Exceptionally, synaptic conductance profile of g_{SST} for i∈[1361 - 1480] and g_{VIP} for i∈[1481 - 1600] was calculated to examine contribution of self-inhibition connection on the SST INs and VIP INs, respectively.
+[정답] ②
 
-### External inputs
+5. “머언 산 靑雲寺/낡은 기와집//산은 紫霞山/봄눈 녹으면//느릅나무/속잎 피는 열두 구비를//청노루/맑은 눈에//도는/구름”의 시상 전개 방식은?
 
-To mimic the local feed-forward input from the inter-layer, 150 presynaptic Poisson neurons with firing rates of 40 spikes/s were projected onto PCs, PV INs, SST INs and VIP INs with Pcon_{LOCAL-PC} = 0.2, Pcon_{LOCAL-PV} = 0.01, Pcon_{LOCAL-SST} = 0.01, Pcon_{LOCAL-VP} = 0.01 for all simulations. Connection probabilities were chosen to create oscillatory behaviors on NF_{PC-SST}, and NF_{PC-PV}, respectively. An additional 150 Poisson neurons with varying firing rate from 0 spikes/s to 150spikes/s with 2 spikes/s increment were projected exclusively to the VIP INs with a Pcon_{TOP_DOWN-VIP} = 0.3 to mimic the top-down input from a higher-order cortex.
+① 시간의 이동
+② 시선의 이동
+③ 어조의 전환
+④ 율격의 변화
 
-### Conditions for generating oscillations in NF_{PC-SST} and NF_{PC-PV}
+[정답] ②
 
-Connection probability (Pcon) of the excitatory and inhibitory connections within the two nested negative feedback structures (NF_{PC-SST} and NF_{PC-PV}) were chosen to generate synchronized oscillatory activity of PCs. We divided the PCs population into two equal sub-populations, assuming that one population is involved in generating slow oscillation, and another population is involved in generating fast oscillation. These two sub-populations of PCs were connected through an excitatory connection of Pcon_{PC→PC} = 0.02 to influence each other. Following criteria were used to select the Pcon for each pathway in NF_{PC-SST} and NF_{PC-PV}: i) a Pcon combination that generates oscillatory activity of PCs (characterization of oscillatory activity is described in Characterization of oscillations below), ii) a Pcon combination that provides high synchrony in the population activity of PCs (measured by calculating synchrnoization index (Shin and Cho, 2013)). Using numerical simulations, we chose the specific Pcon combination of Pcon_{SST→PC} = 0.36, Pcon_{PC→SST} = 0.18 and Pcon_{PV→PC} = 0.53, Pcon_{PC→PV} = 0.4, Pcon_{PV→PV} = 0.75 that generates highly synchronized and experimentally observed slow (18 Hz) and fast (75 Hz) oscillations, respectively (Chen et al. 2017) (see Figure S2).
+6. “수필이 비단이라면, 번쩍거리지 않는 바탕에 약간의 무늬가 있다. 그 무늬는 읽는 사람의 얼굴에 미소를 띠게 한다.”에서 설명하고 있는 수필의 특성은?
 
-### Characterization of oscillations
+① 산문의 문학
+② 무형식의 형식
+③ 유머, 위트의 문학
+④ 다양한 제재의 문학
 
-The population activity of PCs was characterized as either rhythmic-mode (i.e. oscillatory mode) or asynchronous-mode (i.e. non-oscillatory mode) according to the following rhythmicity criteria: The spike-time histogram (its definition is described in the Data analysis section below) of PCs was low-pass filtered with a cutoff frequency of 100 Hz using fifth-order Butterworth filters in the MATLAB signal-processing-toolbox. The amplitude of each frequency component of the histogram was detected by Fast Fourier Transform (FFT) using the fft command in MATLAB 2014a. A dominant (or characteristic) frequency component was considered present if the power spectrum includes a peak amplitude that is at least 30% larger than the amplitudes of any other frequency components. Depending on the existence of the dominant frequency component, we characterized PCs' response as either rhythmic-mode (if the dominant frequency component exists) or asynchronous-mode (if the dominant frequency does not exist). The dominant frequency component of the histogram in rhythmic-mode was estimated again using the findpeaks command in MATLAB 2014a, where the findpeaks command detects and counts the number of local peaks in the smoothed histogram to estimate the frequency.
+[정답] ③
 
-### Frequency modulation tendency
+7. 다음에서 표준어인 것은?
 
-Frequency modulation tendency (FMT) is the index that measures the adaptability of the IPNF structure for top-down input, which is calculated by counting the number of different frequency components that appear in the predetermined top-down input strength range. For Figures 2B--2D and 3, the FMT of the IPNF structure was measured over top-down input strengths from 0 spikes/s to 120 spikes/s with 2 spikes/s increment (total 61 different stimulation strengths). For Figure 4C, the range of top-down stimuli was increased from 0 spikes/s to 150 spikes/s with 2 spikes/s increments (total of 76 different strengths) to determine the FMT of the IPNF structure before the state transition from the SST-dominated state to the PV-dominated state occurs. The occurrence of the
+① 멋쟁이
+② 봉승화
+③ 삭월세
+④ 강충강충
 
-state transition was determined by checking the oscillation frequency of PCs changing from low frequency (under 20 Hz; controlled by SST INs) to high frequency (over 50 Hz; controlled by PV INs).
+[정답] ①
 
-### Quantification of phase-amplitude coupling
+[8~12] 다음 작품을 읽고 물음에 답하십시오.
 
-The strength of phase-amplitude coupling (PAC) was quantified by using the Envelope-to-Signal Correlation (ESC) measure (Bruns and Eckhorn, 2004). The ESC quantifies the strength of PAC by calculating the correlation between the amplitude envelope of the band-pass filtered high frequency signal and the band-pass filtered low frequency signal.
+(가)
 
-### Quantification of noise vulnerability of phase-amplitude coupling with respect to amplitude-frequency relationships of slow oscillations
+가야 할 때가 언제인가를
 
-The artificial phase-amplitude coupling (PAC) signals were generated by following procedures (Figure S5A): First, we extracted the instantaneous phase and computed the envelope signal of slow oscillation. Second, we multiplied the envelope of slow oscillation with the fast oscillation so that the amplitude of fast oscillation is modulated by the phase of slow oscillation. Lastly, we combined the slow oscillation and the amplitude-modulated fast oscillation to generate a PAC signal.
+분명히 알고 가는 이의
 
-Three cases of amplitude-frequency relationships were tested to see the potential benefit of maintaining the amplitude constant during frequency modulation of slow oscillation (Figures S5 and S6). The frequencies examined were 4Hz, 6Hz, 8Hz, 10Hz, 12Hz, and 14Hz, which are in the theta-alpha frequencies that are reported to create PAC signals with gamma frequency oscillations (Hyafil et al. 2015, Voytek et al. 2010). The amplitudes of slow oscillations were modulated in a range from 0.2 to 5 times the default amplitude strength. The following describes the three amplitude-frequency relationships (Figure S5B):Case 1 (Amplitude maintains while frequency increases): Even if the frequency is modulated, the amplitude is fixed at the default amplitude strength.Case 2 (Amplitude increases when frequency increases): As the frequency increases, the amplitude also increases. As a result, a 4 Hz oscillation will have an amplitude that is 0.2 times larger (i.e. 5 times less) than the default amplitude strength, and a 14 Hz oscillation will have an amplitude five times larger than the default amplitude strength.Case 3 (Amplitude decreases when frequency increases): As the frequency increases, the amplitude decreases. Thus, a 4 Hz signal will have an amplitude five times larger than the amplitude of the default amplitude strength, and a 14 Hz signal will have an amplitude of 0.2 times larger (i.e. 5 times less) than the default amplitude strength.
+뒷모습은 얼마나 아름다운가.
 
-Changes in coupling strengths of PAC signals for each of the three cases were examined by adding noise to the slow oscillations (of different frequencies) before extracting their phase components and creating PAC signals with 60 Hz fast oscillation. The noise level is given from 0 to 0.7 times the default amplitude strength (Figure S5D; it is conceivable to assume that the noise level is proportional to the distance between distinct areas that generate low and fast oscillations).
+봄 한 철
 
-### Data analysis
+격정을 인내한
 
-Network simulations, data analysis, and visualizations were done with MATLAB 2014a (The MathWorks). For each simulation condition, neuronal population activity of 1.5 s was simulated over 50 trials to assure the reliability/reproducibility of the output response of the model. Considering the settling time, an initial 500 ms of simulation data were removed. Data analysis was performed on the remaining 1 s of simulation data by computing spike-time histogram of PCs. The spike-time histogram is an estimate for the time-varying firing rate of neuronal population. It was obtained by dividing the firing activity of PCs into discrete time bin of 2ms and counting the number of spikes that fell in each time bin. The mean firing rate was calculated by counting the number of spikes evoked during 1 s and averaged over the trials. The mean oscillation amplitude was measured by averaging the amplitudes of the spike-time histogram (which is corresponding to spikes/ms) within the 5% of the maximum amplitude.
+나의 사랑은 지고 있다.
 
-### Quantification and statistical analysis
+분분한 낙화
 
-In all analyses, box-and-whisker plots are presented. All the analyses were performed using MATALB 2014a. Details of data analysis are documented in Method Details.
+결별이 이룩하는 축복에 싸여
 
-### Data and software availability
+지금은 가야 할 때
 
-Codes and data used in this study can be found at http://sbie.kaist.ac.kr/software.
+무성한 녹음과 그리고
 
-##
+머지않아 열매 맺는
+
+가을을 향하여
+
+나의 청춘은 꽃답게 죽는다.
+
+헤어지자
+
+섬세한 손길을 흔들며
+
+하룡하룡 ㉠꽃잎이 지는 어느 날
+
+나의 사랑, 나의 결별
+
+샘터에 물 고인 듯 성숙하는
+
+내 영혼의 슬픈 눈.
+
+- 이형기,<낙화> -
+
+(나)
+
+“근년 이래로 노쇠와 병고는 날로 더욱 깊어 가고, 춥고 배고픔은 날로 더욱 핍박하게 되었습니다. 남의 집 결방살이, 간장 한 병의 구걸도 사람들은 용납
+
+해 주지 않았고, 수많은 집 문전에서의 그 수치는 무겁기 산더미 같았습니다. 아이들이 추위에 떨고 굶주림에 지쳐 있어도 그걸 면하게 해 주지 못하고 있습니다. 판국이 이러한데 어느 겨울에 부부간의 애정을 즐기겠습니까? 젊은 얼굴 예쁜 웃음은 풀잎 위의 이슬 같고, 굳고 향기롭던 그 가악(佳約)은 한갓 바람에 날리는 버들가지 같을 뿐입니다. 당신에겐 내가 있어 짐이 되고 나는 당신 때문에 괴로워하고 있습니다. 곰곰이 지난날의 즐거움을 생각해 보면 그것이 바로 번뇌로 오르는 계단이었습니다. 당신이나 나나 어찌하여 이 지경에 이르렀는지요? ㉠못 새가 모여 있다 함께 굶어 죽기보다는 차라리 짝 없는 ㉡난 새가 거울을 향하여 짝을 부르는 것이 낫지 않겠습니까? ㉢순경(順境)일 때는 친하고 역경일 때는 버리는 것이 인정상 차마 못할 짓이긴 합니다만, 그러나 가고 머무는 것이 사람의 뜻대로만 되는 것이 아니요, 헤어지고 만남에는 운명이 있습니다. 바라건대 여기서 서로 헤어지도록 합시다.”
+
+- ≪삼국유사≫ <조신의 꿈>에서 -
+
+(다)
+
+四月 아니 니저 아으 오실서 ㉣곳고리새여
+
+므습다 錄事니· 넷 나· 닷고신더
+
+아으 動動다리
+
+- <동동(動動)>에서-
+
+(라)
+
+雨歇長堤草色多 비 갠 긴 독에 풀잎이 진한데
+
+送君南浦動悲歌 남포에 ㉤님 보내니 노랫가락 구슬퍼라.
+
+大同江水何時盡 ㉥대동강 물은 언제 마를 것인가?
+
+別淚年年添綠波 해마다 이별의 눈물만 푸른 물결에 더하거나.
+
+-정지상,<송인(送人)>-
+
+8. (가)~(라)의 공통적인 특성에 대한 설명으로 가장 적절한 것은?
+
+① 사물을 의인화하여 표현하고 있다.
+② 님과의 이별을 안타까워하고 있다.
+③ 대상에 화자의 감정을 투영하고 있다.
+④ 자신의 감정을 직서적으로 토로하고 있다.
+
+[정답] ③
+
+9. 꽃과 관련된 분위기가 (가)에서 묘사한 '낙화'의 의미와 가장 가까운 것은?
+
+① 꽃잎이여 그대/다토야 피어/비바람에 뒤설레며/가는 가날픈 살갗이여(-신석초, <꽃잎 절구>-)
+② 간밤에 부던 바람 눈서리 치단 말가/낙락장송이 다 기울어지단 말가/하물며 못다 핀 꽃이야 일러 무삼하리오(-유응부-)
+③ 꽃이 지기로소니/바람을 탓하랴/주렴 밖에 성긴 별이/하나 둘 스러지고/귀촉도 울음 뒤에/머언 산이 다가서다(-조지훈, <낙화>-)
+④ 간 밤에 부던 바람에 만정도화(滿庭桃花) 다 지거다/아해는 비를 들고 쓸으려 하는구나/낙화인들 꽃이 아니라 쓸어 무삼하리오(-선우협-)
+
+[정답] ③
+
+10. ㉠~㉡ 중, ㉢의 '님'의 의미와 가장 유사한 것은?
+
+① ㉠
+
+② ㉡
+
+③ ㉢
+
+④ ㉣
+
+[정답] ④
+
+11. ㉤에 나타난 의미와 관련이 있는 것은?
+
+① 염량세태(炎涼世態)
+
+② 면종복배(面從腹背)
+
+③ 금석지감(今昔之感)
+
+④ 타산지석(他山之石)
+
+[정답] ①
+
+12. ⓒ에 대한 해석으로 적절하지 않은 것은?
+
+① 사건의 인과관계를 도치시켜 서술하고 있다.
+
+② 구체적 정서를 추상적인 사물에 이입시키고 있다.
+
+③ 실제 지명을 사용하여 사실감을 증폭시키고 있다.
+
+④ 인간의 유한한 정서를 무한한 자연에 견주고 있다.
+
+[정답] ②
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교 양 | 국 어  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 국어학 | 가. 국어에 대한 이해 | 1. 언어로서의 국어 2. 국어의 언어적 특징 등 |   |
+|   |  나. 훈민정음과 한글에 대한 이해 |   |   |
+|   |  다. 표준어와 방언 |   |   |
+|   |  라. 언어예절 |   |   |
+|   |  마. 올바른 국어 사용 | 1. 어휘(고유어, 한자어) 2. 관용표현 3. 조사, 어미 4. 수식어와 피수식어 5. 문장성분 간의 호응 등  |   |
+|  2. 고전문학 | 가. 총론 | 1. 한국문학의 범위와 영역 |   |
+|   |   |  2. 한국문학의 전개  |   |
+|   |   |  3. 한국문학의 특징  |   |
+|   |  나. 고전시가 | 1. 고대가요의 세계  |   |
+|   |   |  2. 향가의 성격과 주요 작품 세계  |   |
+|   |   |  3. 고려속요의 성격과 주요 작품 세계  |   |
+|   |   |  4. 경기체가의 성격과 주요 작품 세계  |   |
+|   |   |  5. 악장의 성격과 주요 작품 세계  |   |
+
+|   |  | 6. 시조의 특징과 흐름 |   |
+| --- | --- | --- | --- |
+|   |   |  7. 가사의 유형별 이해  |   |
+|   |  다. 고전산문 | 1. 국문소설의 형성과 전개  |   |
+|   |   |  2. 판소리계소설의 현실인식  |   |
+|   |   |  3. 소설 외의 산문문학  |   |
+|   |  라. 한문학 | 1. 서정한시의 주요 작품 세계  |   |
+|   |   |  2. 서사한시의 주요 작품 세계  |   |
+|   |   |  3. 한문소설의 주요 작품 세계  |   |
+|   |   |  4. 기타 산문문학  |   |
+|   |  마. 구비문학 | 1. 설화의 특징과 갈래  |   |
+|   |   |  2. 민요의 특징과 갈래  |   |
+|   |   |  3. 무가의 특징과 주요 서사무가  |   |
+|   |   |  4. 판소리의 특징과 구성 요소  |   |
+|   |   |  5. 민속극의 특징과 작품 세계  |   |
+|   |   |  6. 속담의 특징과 유형  |   |
+|   |   |  7. 수수께끼의 특징과 유형  |   |
+|  3. 현대문학 | 가. 현대문학의 이해 | 1. 현대문학의 범위 |   |
+|   |   |  2. 현대문학의 갈래와 개념  |   |
+
+|   |  | 3. 한국 현대문학의 흐름  |
+| --- | --- | --- |
+|   | 나. 현대시 | 1. 한국 현대시의 특징  |
+|   |   | 2. 한국 현대시의 흐름  |
+|   |   | 3. 한국 현대시 주요 작품 이해  |
+|   | 다. 현대소설 | 1. 한국 현대소설의 특징  |
+|   |   | 2. 한국 현대소설의 흐름  |
+|   |   | 3. 한국 현대소설 주요 작품이해  |
+|   | 라. 현대수필 | 1. 한국 현대수필의 특징  |
+|   |   | 2. 한국 현대수필의 흐름  |
+|   |   | 3. 한국 현대수필 주요 작품이해  |
+|   | 마. 현대희곡 | 1. 한국 현대희곡의 특징  |
+|   |   | 2. 한국 현대희곡의 흐름  |
+|   |   | 3. 한국 현대희곡 주요 작품이해  |
+
+# 시험 문제 예시
+
+1. 문학을 효용의 측면에서 기술한 것은?
+
+① 문학은 감정의 카타르시스를 가져온다.
+② 개연성이 문학의 허구성을 정당화한다.
+③ 문학은 실제 생활과는 다른 새로운 세계를 구축한다.
+④ 문학은 작가의 독특한 사상과 감정과 개성을 재구성한다.
+
+[정답] ①
+
+2. 김만중이 《서포만필(西浦漫筆)》에서 기술한 ‘동방(우리나라)의 이소(離職)’가 아닌 것은?
+
+① 관동별곡 ② 사미인곡 ③ 성산별곡 ④ 속미인곡
+
+[정답] ③
+
+3. 한국 모더니즘 시문학에 대한 설명으로 바른 것은?
+
+① 시의 음악성을 중시한다.
+② 주정적(主情的) 경향을 띤다.
+③ 인간 생명의 역사와 전통을 발견하고자 한다.
+④ 인간의 감정보다 감각적 표현에 관심을 기울인다.
+
+[정답] ④
+
+4. 1920년대의 소설에 대한 설명으로 바른 것은?
+
+① 조선 재래의 토속적이고 주술적인 세계를 많이 그린다.
+② 당대의 사회현실에 대해 많은 관심을 기울이기 시작한다.
+③ 브나로드 운동의 전개에 따른 농민문학이 많이 창작된다.
+④ 자연과 결합된 인간의 본능과 가난의 세계를 그리기 시작한다.
+
+[정답] ②
+
+5. “머언 산 靑靈寺/낡은 기와집//산은 紫霞山/봄눈 녹으면//느릅나무/속잎 피는 열두 구비를//청노루/맑은 눈에//도는/구름”의 시상 전개 방식은?
+
+① 시간의 이동
+② 시선의 이동
+③ 어조의 전환
+④ 율격의 변화
+
+[정답] ②
+
+6. “수필이 비단이라면, 번쩍거리지 않는 바탕에 약간의 무늬가 있다. 그 무늬는 읽는 사람의 얼굴에 미소를 띠게 한다.”에서 설명하고 있는 수필의 특성은?
+
+① 산문의 문학
+② 무형식의 형식
+③ 유머, 위트의 문학
+④ 다양한 제재의 문학
+
+[정답] ③
+
+7. 다음에서 표준어인 것은?
+
+① 멋쟁이
+② 봉승화
+③ 삭월세
+④ 깡총깡총
+
+[정답] ①
+
+[8~12] 다음 작품을 읽고 물음에 답하시오.
+
+(가)
+
+가야 할 때가 언제인가를
+
+분명히 알고 가는 이의
+
+뒷모습은 얼마나 아름다운가.
+
+봄 한 철
+
+걱정을 인내한
+
+나의 사랑은 지고 있다.
+
+분분한 낙화
+
+결별이 이룩하는 축복에 싸여
+
+지금은 가야 할 때
+
+무성한 녹음과 그리고
+
+머지않아 열매 맺는
+
+가을을 향하여
+
+나의 청춘은 꽃담게 죽는다.
+
+헤어지자
+
+섬세한 손길을 흔들며
+
+하룡하룡 ㉠꽃잎이 지는 어느 날
+
+나의 사랑, 나의 결별
+
+샘터에 물 고인 듯 성숙하는
+
+내 영혼의 슬픈 눈.
+
+- 이형기,<낙화> -
+
+(나)
+
+“근년 이래로 노쇠와 병고는 날로 더욱 깊어 가고, 춥고 배고픔은 날로 더욱
+핍박하게 되었습니다. 남의 집 곁방살이, 간장 한 병의 구걸도 사람들은 용납
+해 주지 않았고, 수많은 집 문전에서의 그 수치는 무겁기 산더미 같았습니다.
+아이들이 추위에 떨고 굶주림에 지쳐 있어도 그걸 면하게 해 주지 못하고 있
+습니다. 관국이 이러한데 어느 겨울에 부부간의 애정을 즐기겠습니까? 젊은 얼
+굴 예쁜 웃음은 풀잎 위의 이슬 같고, 굳고 향기롭던 그 가약(佳約)은 한갓 바
+람에 날리는 버들가지 같을 뿐입니다. 당신에겐 내가 있어 짐이 되고 나는 당
+신 때문에 괴로워하고 있습니다. 곰곰이 지난날의 즐거움을 생각해 보면 그것
+이 바로 번뇌로 오르는 계단이었습니다. 당신이나 나나 어찌하여 이 지경에 이
+르렀는지요? ㉡붓 새가 모여 있다 함께 굶어 죽기보다는 차라리 짝 없는 ㉢난
+새가 겨울을 향하여 짝을 부르는 것이 낫지 않겠습니까? ㉣순경(順境)일 때는
+친하고 역경일 때는 버리는 것이 인정상 차마 못할 것이긴 합니다만, 그러나
+가고 머무는 것이 사람의 뜻대로만 되는 것이 아니요, 헤어지고 만남에는 운명
+이 있습니다. 바라건대 여기서 서로 헤어지도록 합시다.”
+
+- ≪삼국유사≫ <조신의 꿈>에서 -
+
+(다)
+
+四月 아니 니저 아으 오실서 ㉤곳고리새여
+
+므습다 錄事니 넷 나 닛고신더
+
+아으 動動다리
+
+- <동동(動動)>에서-
+
+(라)
+
+雨歇長堤草色多 비 갠 긴 둑에 풀잎이 진한데
+
+送君南浦動悲歌 남포에 ⑥님 보내니 노랫가락 구슬퍼라.
+
+大同江水何時盡 ⑥대동강 물은 언제 마를 것인가?
+
+別淚年年添綠波 해마다 이별의 눈물만 푸른 물결에 더하거나.
+
+-정지상,<송인(送人)>-
+
+8. (가)~(라)의 공통적인 특성에 대한 설명으로 가장 적절한 것은?
+
+① 사물을 의인화하여 표현하고 있다.
+② 남과의 이별을 안타까워하고 있다.
+③ 대상에 화자의 감정을 투영하고 있다.
+④ 자신의 감정을 직서적으로 토로하고 있다.
+
+[정답] ③
+
+9. 꽃과 관련된 분위기가 (가)에서 묘사한 '낙화'의 의미와 가장 가까운 것은?
+
+① 꽃잎이여 그대/다토야 피어/비바람에 뒤설레며/가는 가냘픈 살갗이여(-신석초, <꽃잎 절구>-)
+② 간밤에 부던 바람 눈서리 치단 말가/낙락장송이 다 기울어지단 말가/하물며 못다 핀 꽃이야 일러 무삼하리오(-유응부-)
+③ 꽃이 지기로소니/바람을 탓하라/주렴 밖에 성긴 별이/하나 둘 스러지고/귀축도 울음 뒤에/머언 산이 다가서다(-조지훈, <낙화>-)
+④ 간 밤에 부던 바람에 만정도화(滿庭桃花) 다 지거다/아해는 비를 들고 쓸으려 하는구나/낙화인들 꽃이 아니라 쓸어 무삼하리오(-선우협-)
+
+[정답] ③
+
+10. ㉠~㉡ 중, ㉢의 '님'의 의미와 가장 유사한 것은?
+
+① ㉠
+
+② ㉡
+
+③ ㉢
+
+④ ㉣
+
+[정답] ④
+
+11. ㉚에 나타난 의미와 관련이 있는 것은?
+
+① 염량세태(炎涼世態) ② 면종복배(面從腹背)
+③ 금석지감(今昔之感) ④ 타산지석(他山之石)
+
+[정답] ①
+
+12. ㉛에 대한 해석으로 적절하지 않은 것은?
+
+① 사건의 인과관계를 도치시켜 서술하고 있다.
+② 구체적 정서를 추상적인 사물에 이입시키고 있다.
+③ 실제 지명을 사용하여 사실감을 증폭시키고 있다.
+④ 인간의 유한한 정서를 무한한 자연에 견주고 있다.
+
+[정답] ②
+
+13. 다음 ㉜, ㉝에는 모두 '늘다'를 원형으로 하는 말이 들어가야 한다. 풀이를 참고로 하여 ㉞, ㉟에 들어갈 말을 맞춤법에 맞게 쓰시오.
+
+· 고무줄을 ( ㉠ ). * 풀이 : 줄의 길이를 길게 하다.
+· 수출량을 더 ( ㉡ ). * 풀이 : 수출량을 더 많게 하다.
+
+[정답] ㉠늘인다 ㉡ 늘린다
+
+14. 다음 시에서 '깃발'을 비유적으로 표현하고 있는 시어를 있는 대로 고르시오.
+
+이것은 소리 없는 아우성.
+저 푸른 해원(海原)을 향하여 흔드는
+영원한 노스텔지어의 손수건.
+순정은 물결같이 바람에 나부끼고
+오로지 맑고 곧은 이념의 푯대 끝에
+
+애수(哀愁)는 백로처럼 날개를 펴다.
+
+아! 누구인가?
+
+이렇게 슬프고도 애닮은 마음을
+
+맨 처음 공중에 달 줄을 안 그는.
+
+- 유치환,<깃발> -
+
+[정답] '아우성'·'손수건'·'순정'·'애수'·'마음'
+
+#### 15. 세종대왕이 훈민정음을 창제한 기본 의도를 쓰시오.
+
+[정답] (한자를 사용하는 지식인보다는) 일반 백성들에게 문자를 사용할 수
+
+있도록 하기 위하여
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교양 | 영어  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 어휘 및 숙어 |  |  |   |
+|  2. 문법과 구조 | 가. 구두점 |  |   |
+|   |  나. 문법 |  |   |
+|  3. 독해력 | 가. 대의 파악 |  |   |
+|   |  나. 주제파악 |  |   |
+|   |  다. 세부 사항 파악 |  |   |
+|   |  라. 결론 도출 |  |   |
+|   |  마. 논조 이해 |  |   |
+|   |  바. 글의 상호관계 분석 |  |   |
+|   |  사. 영문 국역 |  |   |
+|  4. 영작 |  |  |   |
+|  5. 생활영어 |  |  |   |
+
+## 시험 문제 예시
+
+[1~2] 밑줄 친 부분과 뜻이 가장 가까운 것을 고르시오.
+
+1. Safety belts can reduce injuries and deaths.
+
+① result
+
+② secure
+
+③ decrease
+
+④ reinforce
+
+[정답] ③
+
+2. He thought that women were no more than commodities.
+
+① only
+
+② enough
+
+③ good
+
+④ less
+
+[정답] ①
+
+3. 빈칸에 들어갈 전치사를 바르게 짝지은 것은?
+
+A: Can you repair my radio _____ Thursday?
+
+B: No, I'll have to keep it _____ Saturday.
+
+① by - till
+
+② till - by
+
+③ by - by
+
+④ till - till
+
+[정답] ①
+
+[4~5] 대화의 빈칸에 들어갈 가장 적절한 것을 고르시오.
+
+4. A: I've been waiting for you.
+
+B: _____
+
+A: About an hour.
+
+① When?
+
+② What for?
+
+③ How long?
+
+④ Why me?
+
+[정답] ③
+
+5. A: It's hard to believe that Tim and Ken are twins.
+
+B: Why?
+
+A: Because Tim is very outgoing _____ Ken is very shy.
+
+① as
+
+② while
+
+③ furthermore
+
+④ otherwise
+
+[정답] ②
+
+6. 다음 말에 대한 응답으로 가장 적절한 것은?
+
+A: I'd like to make a reservation.
+
+① Where did you go?
+
+② Why do you think so?
+
+③ You'd better find another job. ④ What kind of a room do you like?
+
+[정답] ④
+
+7. 밑줄 친 부분을 우리말로 바르게 옮긴 것은?
+
+If toxic chemicals from factories mix with drinking water, the result may be tragic.
+
+① 오염된 노폐물들
+② 중독성 폐수
+③ 유독한 화학 물질들
+④ 강산성의 화공 약품들
+
+[정답] ③
+
+8. 어법상 틀린 문장은?
+
+① I made him to do it.
+② I consider it a shame.
+③ He wants me to be early.
+④ I found him working at his desk.
+
+[정답] ①
+
+[9~10] 빈칸에 들어갈 가장 적절한 것을 고르시오.
+
+9. Carving is not easy: It ______ skill and strong muscles.
+
+① gets
+② takes
+③ does
+④ makes
+
+[정답] ②
+
+10. It's very surprising. You are ______ person to meet here.
+
+① a good
+② a nice
+③ the last
+④ the most
+
+[정답] ③
+
+11. Exercise, everyone advises! But immediately, when you try, you run into trouble. There is so much contradictory, sometimes ______ advice about exercising that you become confused.
+
+① correct
+② incorrect
+③ reliable
+④ brilliant
+
+[정답] ②
+
+12. 다음 우리말을 영어로 가장 바르게 옮긴 것은?
+
+행복해지기를 희망하지 않는 사람은 아무도 없다.
+
+① There is no one who hopes to be happy.
+② There is no one but hopes to be happy.
+③ There is no one but hopes not to be happy.
+④ There is no one but does not hope to be happy.
+
+[정답] ②
+
+13. 다음 속담의 뜻으로 가장 적절한 것은?
+
+Waste not, want not.
+
+① 낭비하지 마라, 원하지도 마라. ② 이 세상에 무용지물이란 없다.
+③ 낭비가 없으면, 부족이 없다. ④ 쓰레기만 아니면 무엇이든 좋다.
+
+[정답] ③
+
+[14~15] 다음 글을 읽고 물음에 답하시오.
+
+Not long ago, many western doctors laughed at the suggestion that they might learn something from traditional Asian ways of healing. Most of them thought that Asian herbal medicine and acupuncture were based upon superstition with no scientific evidence to support them. The scientific age of antibiotics or "miracle drugs" encouraged the public to believe that there must be a pill for every illness. While in many cases, these "pills" did help; in many other cases, their effectiveness was only temporary and did not remove the real cause of the illness. Moreover, as a result of this treatment, diseases have quickly evolved to resist it.
+
+14. 밑줄 친 acupuncture의 뜻으로 적절한 것은?
+
+① 침술요법 ② 물리요법 ③ 최면요법 ④ 화학요법
+
+[정답] ①
+
+15. 위 글의 내용과 가장 가까운 것은?
+
+① 서양의학에는 기적의 약이 없다.
+② 서양의학은 동양의학과 대등하다.
+③ 서양의학은 동양의학에 비해 뛰어나다.
+④ 서양의학은 병을 근본적으로 치료하지는 못한다.
+
+[정답] ④
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교양 | 영어  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 어휘 및 숙어 |  |  |   |
+|  2. 문법과 구조 | 가. 구두점 |  |   |
+|   |  나. 문법 |  |   |
+|  3. 독해력 | 가. 대의 파악 |  |   |
+|   |  나. 주제파악 |  |   |
+|   |  다. 세부 사항 파악 |  |   |
+|   |  라. 결론 도출 |  |   |
+|   |  마. 논조 이해 |  |   |
+|   |  바. 글의 상호관계 분석 |  |   |
+|   |  사. 영문 국역 |  |   |
+|  4. 영작 |  |  |   |
+|  5. 생활영어 |  |  |   |
+
+## 시험 문제 예시
+
+[1~2] 밑줄 친 부분과 뜻이 가장 가까운 것을 고르시오.
+
+1. Safety belts can reduce injuries and deaths.
+
+① result
+
+② secure
+
+③ decrease
+
+④ reinforce
+
+[정답] ③
+
+2. He thought that women were no more than commodities.
+
+① only ② enough ③ good ④ less
+[정답] ①
+
+3. 빈칸에 들어갈 전치사를 바르게 짝지은 것은?
+
+A: Can you repair my radio ______ Thursday?
+B: No, I'll have to keep it ______ Saturday.
+
+① by - till ② till - by ③ by - by ④ till - till
+[정답] ①
+
+[4~5] 대화의 빈칸에 들어갈 가장 적절한 것을 고르시오.
+
+4. A: I've been waiting for you.
+B: ______
+A: About an hour.
+
+① When? ② What for? ③ How long? ④ Why me?
+[정답] ③
+
+5. A: It's hard to believe that Tim and Ken are twins.
+B: Why?
+A: Because Tim is very outgoing ______ Ken is very shy.
+
+① as ② while ③ furthermore ④ otherwise
+[정답] ②
+
+6. 다음 말에 대한 응답으로 가장 적절한 것은?
+
+A: I'd like to make a reservation.
+
+① Where did you go? ② Why do you think so?
+③ You'd better find another job. ④ What kind of a room do you like?
+[정답] ④
+
+7. 밑줄 친 부분을 우리말로 바르게 옮긴 것은?
+
+If toxic chemicals from factories mix with drinking water, the result may be tragic.
+
+① 오염된 노폐물들 ② 중독성 폐수
+③ 유독한 화학 물질들 ④ 강산성의 화공 약품들
+
+[정답] ③
+
+8. 어법상 틀린 문장은?
+
+① I made him to do it. ② I consider it a shame.
+③ He wants me to be early. ④ I found him working at his desk.
+
+[정답] ①
+
+[9~10] 빈칸에 들어갈 가장 적절한 것을 고르시오.
+
+9. Carving is not easy: It _______ skill and strong muscles.
+
+① gets ② takes ③ does ④ makes
+
+[정답] ②
+
+10. It's very surprising. You are _______ person to meet here.
+
+① a good ② a nice ③ the last ④ the most
+
+[정답] ③
+
+11. Exercise, everyone advises! But immediately, when you try, you run into trouble. There is so much contradictory, sometimes _______ advice about exercising that you become confused.
+
+① correct ② incorrect ③ reliable ④ brilliant
+
+[정답] ②
+
+12. 다음 우리말을 영어로 가장 바르게 옮긴 것은?
+
+행복해지기를 희망하지 않는 사람은 아무도 없다.
+
+① There is no one who hopes to be happy.
+② There is no one but hopes to be happy.
+③ There is no one but hopes not to be happy.
+④ There is no one but does not hope to be happy.
+
+[정답] ②
+
+13. 다음 속담의 뜻으로 가장 적절한 것은?
+
+Waste not, want not.
+
+① 낭비하지 마라, 원하지도 마라. ② 이 세상에 무용지물이란 없다.
+③ 낭비가 없으면, 부족이 없다. ④ 쓰레기만 아니면 무엇이든 좋다.
+
+[정답] ③
+
+[14~15] 다음 글을 읽고 물음에 답하시오.
+
+Not long ago, many western doctors laughed at the suggestion that they might learn something from traditional Asian ways of healing. Most of them thought that Asian herbal medicine and acupuncture were based upon superstition with no scientific evidence to support them. The scientific age of antibiotics or "miracle drugs" encouraged the public to believe that there must be a pill for every illness. While in many cases, these "pills" did help; in many other cases, their effectiveness was only temporary and did not remove the real cause of the illness. Moreover, as a result of this treatment, diseases have quickly evolved to resist it.
+
+14. 밑줄 친 acupuncture의 뜻으로 적절한 것은?
+
+① 침술요법
+
+② 물리요법
+
+③ 최면요법
+
+④ 화학요법
+
+[정답] ①
+
+15. 위 글의 내용과 가장 가까운 것은?
+
+① 서양의학에는 기적의 약이 없다.
+
+② 서양의학은 동양의학과 대등하다.
+
+③ 서양의학은 동양의학에 비해 뛰어나다.
+
+④ 서양의학은 병을 근본적으로 치료하지는 못한다.
+
+[정답] ④
+
+16. ( ) 안의 단어를 문장에 알맞은 형태로 바꾸어 쓰시오.
+
+I will talk to you again after the (conclude) of the meeting.
+
+[정답] conclusion
+
+17. 우리말과 같은 뜻이 되도록 ( ) 안에 주어진 단어들을 순서대로 배열하시오.
+
+전문가들은 지구 온난화의 속도가 얼마나 빠른지에 관해 의견이 다르다.
+
+Experts disagree on (the, warming, how, rapid, is, rate, global).
+
+[정답] how rapid the global warming rate is
+
+18. 다음 글의 요지를 쓰시오.
+
+Medical science continues to improve, but in many cases it is not the medical science itself, but the lack of suitable donors that creates problems for organ transplants. Many people do not register as a donor for religious reasons, but others do not because of simple negligence.
+
+[정답] 의학의 발달에도 불구하고 종교적인 이유와 단순한 무관심으로 장기 기증자가 부족하다.
+
+19. 다음 글을 읽고 포스트모더니즘과 모더니즘의 차이점을 간략히 설명하시오.
+
+Postmodernism continues to question the anti-establishment intellectual tradition of modernism. But postmodernism also differs significantly from modernism. Modernism was in many ways an elitist movement that placed art in a privileged realm; modernists rejected the average, common, and ordinary. Postmodernists, in contrast, attempt to incorporate mass culture—television, cartoons, popular music, advertising, etc—into their art.
+
+[정답] 포스트모더니즘: 대중문화를 예술에 포함시킴
+
+모더니즘: 예술을 엘리트의 특권 영역으로 보았음
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교 양 | 국사  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 원시고대사회 | 가. 원시사회와 고조선 | 1. 원시사회의 전개 |   |
+|   |   |  2. 고조선과 단군신화  |   |
+|   |   |  3. 고조선사회와 지배 체제  |   |
+|   |   |  4. 한의 침략과 고조선의 멸망  |   |
+|   |  나. 삼국 | 1. 삼국의 성립과 발전  |   |
+|   |   |  2. 삼국의 사회와 통치제도  |   |
+|   |   |  3. 삼국의 문화  |   |
+|   |   |  4. 고구려의 대외항쟁  |   |
+|  2. 중세사회 | 가. 통일신라와 발해 | 1. 신라의 삼국통합과 발해의 건국  |   |
+|   |   |  2. 통일신라의 사회와 문화  |   |
+|   |   |  3. 발해의 발전  |   |
+|   |   |  4. 신라사회의 동요  |   |
+|   |  나. 고려사회의 성립과 발전 | 1. 고려의 건국과 후삼국 통합  |   |
+|   |   |  2. 고려의 지배 체제와 사회  |   |
+|   |   |  3. 대외관계와 거란의 침략  |   |
+|   |   |  4. 고려 전기의 사상과 문화  |   |
+|   |  다. 고려 후기의 사회 변화 | 1. 귀족사회의 동요와 무인정권의 성립  |   |
+|   |   |  2. 몽고의 침략과 저항  |   |
+|   |   |  3. 원 간섭하의 고려사회  |   |
+|   |   |  4. 고려 후기의 사상과 문화  |   |
+
+|   | 라. 조선사회의 성립과 발전 | 1. 조선의 건국과 통치기구 정비  |
+| --- | --- | --- |
+|   |   |  2. 경제 생활과 수취제도  |
+|   |   |  3. 신분제도  |
+|   |   |  4. 문화와 기술의 발전  |
+|   |  마. 조선 전기 사회 변화와 외세 침략 | 1. 경제생활과 수취제도의 변동  |
+|   |   |  2. 성리학의 발전과 문화  |
+|   |   |  3. 사립·훈적 세력의 대립과 농민 저항  |
+|   |   |  4. 왜란과 호란  |
+|   |  바. 조선후기 경제 발전과 사회 동향 | 1. 상품화폐경제의 발전  |
+|   |   |  2. 신분제도와 조세제도의 변동  |
+|   |   |  3. 실학과 민중문화의 발전  |
+|   |   |  4. 봉당의 확대와 당쟁  |
+|   |  사. 사회 모순의 심화와 농민항쟁 | 1. 사회 모순의 심화와 농민생활  |
+|   |   |  2. 세도정권  |
+|   |   |  3. 평안도 농민전쟁  |
+|   |   |  4. 1862년 농민항쟁  |
+|  3. 근대사회 | 가. 개항과 근대변혁운동 | 1. 구미 열강의 침략과 대원군의 내정개혁  |
+|   |   |  2. 개항과 사회경제 변화  |
+|   |   |  3. 개화파의 개혁운동  |
+|   |   |  4. 1894년 농민전쟁  |
+|   |  나. 대한제국기 열강의 경제 침탈과 개혁운동 | 1. 대한제국의 성립  |
+|   |   |  2. 열강의 이권 침탈과 사회경제적 변화  |
+|   |   |  3. 대한제국기의 개혁운동  |
+|   |   |  4. 민중의 저항  |
+
+|   | 다. ‘보호조약’의 체결과 국권회복운동 | 1. ‘보호조약’의 체결과 민족의 분노  |
+| --- | --- | --- |
+|   |   |  2. 통감정치와 민족경제의 몰락  |
+|   |   |  3. 문화계몽운동  |
+|   |   |  4. 항일의병전쟁  |
+|   |  라. 일제의 무단통치와 3·1 운동 | 1. 일제의 무단통치와 식 민지체제  |
+|   |   |  2. 수탈을 위한 토지조사 와 농민층의 몰락  |
+|   |   |  3. 무단통치하의 민족운동  |
+|   |   |  4. 1919년 3·1운동  |
+|   |  마. 일제의 기만적 문화정 치와 민족해방운동 | 1. ‘문화정치’와 민족분열 책동  |
+|   |   |  2. 산미증식계획과 식민지 자본주의의 이식  |
+|   |   |  3. 민족주의운동의 분화와 전개  |
+|   |   |  4. 사회주의운동의 등장과 민중들의 저항  |
+|   |  바. 전시하 일제의 수탈과 항일무장투쟁 | 1. 일제의 전시 체제와 식민지 수탈정책  |
+|   |   |  2. 민족 개량주의 운동의 확산과 친일파의 활동  |
+|   |   |  3. 나라 안의 민족해방운동  |
+|   |   |  4. 항일무장투쟁  |
+|  4. 현대사회 | 가. 해방과 민족의 분단 | 1. 해방과 건국준비위원 회의 활동  |
+|   |   |  2. 미·소의 한반도 점령과 정치 세력의 동향  |
+|   |   |  3. 모스크바 삼상회의 이후 정치적 분열과 대립  |
+|   |   |  4. 단정수립과 민족의 분단  |
+
+|  나. 분단 체제의 고착화와 4월혁명 | 1. 1950년 한국전쟁  |
+| --- | --- |
+|   |  2. 이승만 정권의 독재 강화  |
+|   |  3. 농지개혁과 원조경제  |
+|   |  4. 4월 혁명  |
+|  다. 군부정권과 산업근대화 | 1. 5·16 군사쿠데타와 박정희의 권력 강화  |
+|   |  2. 경제개발정책  |
+|   |  3. 유신체제와 경제 구조의 재편  |
+|   |  4. 민주화운동과 유신체 제의 붕괴  |
+|  라. 새로운 국제 질서와 민주주의의 발전 | 1. 광주민중항쟁과 신군 부의 5·6공화국  |
+|   |  2. 세계 경제 체제의 재 편과 독점자본의 강화  |
+|   |  3. 사회 민주화의 진전과 민중운동의 새 국면  |
+|  마. 북한 사회주의체제의 형성과 변화 | 1. 전후복구사업과 농업 협동화 실시  |
+|   |  2. 경제건설계획과 생산 관리방식  |
+|   |  3. 중·소분쟁과 주체사상의 등장  |
+|   |  4. 사회주의권의 몰락과 개혁개방정책  |
+
+# 시험 문제 예시
+
+1. 통일신라 시대 중앙과 지방 제도에 대한 설명으로 잘못된 것은?
+
+① 지방은 전국을 9주로 나누었다.
+② 중앙군인 9서당은 신라인들로 편성하였다.
+③ 변방인 한주에는 2개의 군단을 설치하였다.
+④ 말단 행정구역으로 촌, 향, 부곡 등이 있었다.
+
+[정답] ②
+
+2. 발해 사회를 바르게 설명한 것은?
+
+① 당의 문물제도를 받아들여 문화를 발달시켰으며, 당의 연호를 사용하였다.
+② 고구려의 것을 본떠 정당성·선조성·중대성의 3성과 6부의 행정 기구를 두었다.
+③ 8세기 중반 문왕 때에 가장 융성하여 광대한 판도를 이룩하고 해동성국이라 불렀다.
+④ 지배층은 고구려 계통이 많았고, 피지배층인 말갈인들은 소수가 지배층에 편입되기도 하였다.
+
+[정답] ④
+
+3. 고려 시대 묘청의 서경 천도 운동에 대한 설명으로 잘못된 것은?
+
+① 묘청 등은 풍수지리설과 도참설을 이용하였다.
+② 천도 운동 진압 후 문벌 귀족 사회는 다시 안정되었다.
+③ 개경의 문벌 귀족에 대한 지방 세력의 반항 운동이었다.
+④ 당시 문벌 귀족은 고려에 대한 금의 사대 요구를 받아 들었다.
+
+[정답] ②
+
+4. 16세기의 경제 상황에 대한 설명으로 잘못된 것은?
+
+① 양인 개병 원칙을 지키기 위해 양반 자제에게도 군역을 지게 하였다.
+② 곡물 매매와 방납을 통해 막대한 경제적 이득을 취한 큰 상인이 출현하여 대외무역에도 참여하였다.
+③ 농민들의 공납 부담이 과중하였고, 전세와 군역을 수취하는 과정에서 서리들의 농간이 심하여 피해가 컸다.
+④ 고위 관료들을 중심으로 토지 겸병 현상이 일어나 농민층의 분화가 촉진되고 국가의 수입이 감소되었다.
+
+[정답] ①
+
+5. 흥선대원군이 집권하여 추진한 개혁이 아닌 것은?
+
+① 환경을 개혁하여 사창제를 실시하였다.
+② 왕권을 강화하고자 경복궁을 다시 세웠다.
+③ 의정부를 폐지하고 비변사의 기능을 강화하였다.
+④ 호포제를 실시하여 양반에게도 군포를 징수하였다.
+
+[정답] ③
+
+6. 해방에서 민족의 분단에 이르는 과정에 대해 바르게 설명한 것은?
+
+① 남한에서 군정을 실시한 미군은 임시정부 인사들을 임용하여 정부의 정통성을 계승하고자 하였다.
+② 1945년 해방과 동시에 중경의 임시정부 인사들이 귀국하여 건국준비위원회를 결성하고 건국 운동을 주도하였다.
+③ 남북 분단을 우려한 인사들은 남북한 통일 정부를 수립하기 위해 좌우합작 운동을 벌였으나 성과를 이루지 못하였다.
+④ 1945년 12월에 열린 모스크바 삼상회의에서는 임시정부를 조직하여 조속한 시일 내에 통일 정부를 수립하도록 결의하였다.
+
+[정답] ③
+
+7. 2000년 6월 15일에 발표된 남북 공동 선언의 내용이 아닌 것은?
+
+① 연방제 통일의 추진
+② 이산가족 방문단의 교환
+③ 통일 문제의 자주적 해결
+④ 경제협력을 통한 민족 경제의 균형된 발전
+
+[정답] ①
+
+8. 9세기 신라 시기에 지금의 완도에 설치하여 이곳을 중심으로 해적을 물리치고, 당·일본과의 무역을 추진하였던 군진의 이름과 그 지배자를 쓰시오.
+
+[정답] 청해진, 장보고
+
+9. 조선 후기 서울이 도시로 성장함에 따라 자유 상인에 의해 새로운 시장이 형성되었다. 서울 부근 자유 상인의 시장이 형성된 곳을 두 군데 이상 쓰시오.
+
+[정답] 칠패(남대문밖), 이현(배오개, 동대문안), 누원점(고양), 송파(광주)
+
+10. 대한제국 시기에는 제국주의 열강이 한국의 경제적 이권을 다투어 빼앗아 갔다. 이때 제국주의 열강이 빼앗아간 이권을 두 가지 이상 쓰시오.
+
+[정답] 1. 광산채굴권(운산의 금광)
+2. 삼림채벌권
+3. 철도부설권(경인선, 경부선)
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교 양 | 국사  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 원시고대사회 | 가. 원시사회와 고조선 | 1. 원시사회의 전개 |   |
+|   |   |  2. 고조선과 단군신화  |   |
+|   |   |  3. 고조선사회와 지배 체제  |   |
+|   |   |  4. 한의 침략과 고조선의 멸망  |   |
+|   |  나. 삼국 | 1. 삼국의 성립과 발전  |   |
+|   |   |  2. 삼국의 사회와 통치제도  |   |
+|   |   |  3. 삼국의 문화  |   |
+|   |   |  4. 고구려의 대외항쟁  |   |
+|  2. 중세사회 | 가. 통일신라와 발해 | 1. 신라의 삼국통합과 발해의 건국  |   |
+|   |   |  2. 통일신라의 사회와 문화  |   |
+|   |   |  3. 발해의 발전  |   |
+|   |   |  4. 신라사회의 동요  |   |
+|   |  나. 고려사회의 성립과 발전 | 1. 고려의 건국과 후삼국 통합  |   |
+|   |   |  2. 고려의 지배 체제와 사회  |   |
+|   |   |  3. 대외관계와 거란의 침략  |   |
+|   |   |  4. 고려 전기의 사상과 문화  |   |
+|   |  다. 고려 후기의 사회 변화 | 1. 귀족사회의 동요와 무인정권의 성립  |   |
+|   |   |  2. 몽고의 침략과 저항  |   |
+|   |   |  3. 원 간섭하의 고려사회  |   |
+
+|   |  | 4. 고려 후기의 사상과 문화  |
+| --- | --- | --- |
+|   | 라. 조선사회의 성립과 발전 | 1. 조선의 건국과 통치기구 정비  |
+|   |   |  2. 경제 생활과 수취제도  |
+|   |   |  3. 신분제도  |
+|   |   |  4. 문화와 기술의 발전  |
+|   |  마. 조선 전기 사회 변화와 외세 침략 | 1. 경제생활과 수취제도의 변동  |
+|   |   |  2. 성리학의 발전과 문화  |
+|   |   |  3. 사립·훈적 세력의 대립과 농민 저항  |
+|   |   |  4. 왜란과 호란  |
+|   |  바. 조선후기 경제 발전과 사회 동향 | 1. 상품화폐경제의 발전  |
+|   |   |  2. 신분제도와 조세제도의 변동  |
+|   |   |  3. 실학과 민중문화의 발전  |
+|   |   |  4. 봉당의 확대와 당쟁  |
+|   |  사. 사회 모순의 심화와 농민항쟁 | 1. 사회 모순의 심화와 농민생활  |
+|   |   |  2. 세도정권  |
+|   |   |  3. 평안도 농민전쟁  |
+|   |   |  4. 1862년 농민항쟁  |
+|  3. 근대사회 | 가. 개항과 근대변혁운동 | 1. 구미 열강의 침략과 대원군의 내정개혁  |
+|   |   |  2. 개항과 사회경제 변화  |
+|   |   |  3. 개화파의 개혁운동  |
+|   |   |  4. 1894년 농민전쟁  |
+|   |  나. 대한제국기 열강의 경제 침탈과 개혁운동 | 1. 대한제국의 성립  |
+|   |   |  2. 열강의 이권 침탈과 사회경제적 변화  |
+
+|   |  | 3. 대한제국기의 개혁운동  |
+| --- | --- | --- |
+|   |  | 4. 민중의 저항  |
+|   | 다. ‘보호조약’의 체결과 국권회복운동 | 1. ‘보호조약’의 체결과 민족의 분노  |
+|   |  | 2. 통감정치와 민족경제의 몰락  |
+|   |  | 3. 문화계몽운동  |
+|   |  | 4. 항일의병전쟁  |
+|   | 라. 일제의 무단통치와 3·1 운동 | 1. 일제의 무단통치와 식 민지체제  |
+|   |  | 2. 수탈을 위한 토지조사 와 농민층의 몰락  |
+|   |  | 3. 무단통치하의 민족운동  |
+|   |  | 4. 1919년 3·1운동  |
+|   | 마. 일제의 기만적 문화정 치와 민족해방운동 | 1. ‘문화정치’와 민족분열 책동  |
+|   |  | 2. 산미증식계획과 식민지 자본주의의 이식  |
+|   |  | 3. 민족주의운동의 분화와 전개  |
+|   |  | 4. 사회주의운동의 등장과 민중들의 저항  |
+|   | 바. 전시하 일제의 수탈과 항일무장투쟁 | 1. 일제의 전시 체제와 식 민지 수탈정책  |
+|   |  | 2. 민족 개량주의 운동의 확산과 친일파의 활동  |
+|   |  | 3. 나라 안의 민족해방운동  |
+|   |  | 4. 항일무장투쟁  |
+|  4. 현대사회 | 가. 해방과 민족의 분단 | 1. 해방과 건국준비위원회 의 활동  |
+|   |  | 2. 미·소의 한반도 점령과 정치 세력의 동향  |
+
+|   |  | 3. 모스크바 삼상회의 이후 정치적 분열과 대립  |
+| --- | --- | --- |
+|   |  | 4. 단정수립과 민족의 분단  |
+|   | 나. 분단 체제의 고착화와 4월혁명 | 1. 1950년 한국전쟁  |
+|   |  | 2. 이승만 정권의 독재 강화  |
+|   |  | 3. 농지개혁과 원조경제  |
+|   |  | 4. 4월 혁명  |
+|   | 다. 군부정권과 산업근대화 | 1. 5·16 군사쿠테타와 박 정회의 권력 강화  |
+|   |  | 2. 경제개발정책  |
+|   |  | 3. 유신체제와 경제 구조의 재편  |
+|   |  | 4. 민주화운동과 유신체제 의 붕괴  |
+|   | 라. 새로운 국제 질서와 민주주의의 발전 | 1. 광주민중항쟁과 신군부 의 5·6공화국  |
+|   |  | 2. 세계 경제 체제의 재편 과 독점자본의 강화  |
+|   |  | 3. 사회 민주화의 진전과 민중운동의 새 국면  |
+|   | 마. 북한 사회주의체제의 형성과 변화 | 1. 전후복구사업과 농업협 동화 실시  |
+|   |  | 2. 경제건설계획과 생산관 리방식  |
+|   |  | 3. 중·소분쟁과 주체사상의 등장  |
+|   |  | 4. 사회주의권의 몰락과 개혁개방정책  |
+
+## 시험 문제 예시
+
+1. 통일신라 시대 중앙과 지방 제도에 대한 설명으로 잘못된 것은?
+
+① 지방은 전국을 9주로 나누었다.
+② 중앙군인 9서당은 신라인들로 편성하였다.
+③ 변방인 한주에는 2개의 군단을 설치하였다.
+④ 말단 행정구역으로 촌, 향, 부곡 등이 있었다.
+
+[정답] ②
+
+2. 발해 사회를 바르게 설명한 것은?
+
+① 당의 문물제도를 받아들여 문화를 발달시켰으며, 당의 연호를 사용하였다.
+② 고구려의 것을 본떠 정당성·선조성·중대성의 3성과 6부의 행정 기구를 두었다.
+③ 8세기 중반 문왕 때에 가장 융성하여 광대한 판도를 이룩하고 해동성국이라 불렸다.
+④ 지배층은 고구려 계통이 많았고, 피지배층인 말갈인들은 소수가 지배층에 편입되기도 하였다.
+
+[정답] ④
+
+3. 고려 시대 묘청의 서경 천도 운동에 대한 설명으로 잘못된 것은?
+
+① 묘청 등은 풍수지리설과 도참설을 이용하였다.
+② 천도 운동 진압 후 문벌 귀족 사회는 다시 안정되었다.
+③ 개경의 문벌 귀족에 대한 지방 세력의 반항 운동이었다.
+
+④ 당시 문벌 귀족은 고려에 대한 금의 사대 요구를 받아 들었다.
+
+[정답] ②
+
+4. 16세기의 경제 상황에 대한 설명으로 잘못된 것은?
+
+① 양인 개병 원칙을 지키기 위해 양반 자제에게도 군역을 지게 하였다.
+
+② 곡물 매매와 방납을 통해 막대한 경제적 이득을 취한 큰 상인이 출현하여 대외무역에도 참여하였다.
+
+③ 농민들의 공납 부담이 과중하였고, 전세와 군역을 수취하는 과정에서 서리들의 농간이 심하여 피해가 컸다.
+
+④ 고위 관료들을 중심으로 토지 겸병 현상이 일어나 농민층의 분화가 촉진되고 국가의 수입이 감소되었다.
+
+[정답] ①
+
+5. 흥선대원군이 집권하여 추진한 개혁이 아닌 것은?
+
+① 환정을 개혁하여 사창제를 실시하였다.
+
+② 왕권을 강화하고자 경복궁을 다시 세웠다.
+
+③ 의정부를 폐지하고 비변사의 기능을 강화하였다.
+
+④ 호포제를 실시하여 양반에게도 군포를 징수하였다.
+
+[정답] ③
+
+6. 해방에서 민족의 분단에 이르는 과정에 대해 바르게 설명한 것은?
+
+① 남한에서 군정을 실시한 미군은 임시정부 인사들을 임용하여 정부의 정통성을 계승하고자 하였다.
+
+② 1945년 해방과 동시에 중경의 임시정부 인사들이 귀국하여 건국준비위원회를 결성하고 건국 운동을 주도하였다.
+
+③ 남북 분단을 우려한 인사들은 남북한 통일 정부를 수립하기 위해 좌우합작 운동을 벌였으나 성과를 이루지 못하였다.
+
+④ 1945년 12월에 열린 모스크바 삼상회의에서는 임시정부를 조직하여 조속한 시일 내에 통일 정부를 수립하도록 결의하였다.
+
+[정답] ③
+
+7. 2000년 6월 15일에 발표된 남북 공동 선언의 내용이 아닌 것은?
+
+① 연방제 통일의 추진
+
+② 이산가족 방문단의 교환
+
+③ 통일 문제의 자주적 해결
+
+④ 경제협력을 통한 민족 경제의 균형된 발전
+
+[정답] ①
+
+|  단 계 | 분 야 | 과 목 명  |
+| --- | --- | --- |
+|  교양과정 | 교양 | 일반수학  |
+
+|  대 영 역 | 중 영 역 | 소 영 역 | 비고  |
+| --- | --- | --- | --- |
+|  1. 집합과 함수 | 가. 집합과 그 연산 | 1. 주어진 집합 간의 연산 |   |
+|   |   |  2. 합집합, 교집합 개념의 확장  |   |
+|   |   |  3. 실수집합의 기본 성질  |   |
+|   |  나. 함수와 관계 | 1. 전사, 단사, 전단사 함수  |   |
+|   |   |  2. 함수의 역상 (inverse image)  |   |
+|   |   |  3. 역함수의 개념  |   |
+|   |   |  4. 합성함수  |   |
+|  2. 행렬과 행렬식 | 가. 행렬 | 1. 행렬의 정의  |   |
+|   |   |  2. 행렬의 기본 연산  |   |
+|   |   |  3. 벡터공간의 기초 개념  |   |
+|   |  나. 행렬의 곱과 역행렬 | 1. 행렬의 곱과 역행렬  |   |
+|   |   |  2. 역행렬의 기본 성질  |   |
+|   |  다. 연립 일차방정식과 가우스 소거법 |   |   |
+|   |  라. 행렬식 | 1. 치환의 기초 개념  |   |
+|   |   |  2. 행렬식의 정의  |   |
+|   |   |  3. 행렬식의 기본 성질  |   |
+|   |  마. 여인수와 크래머의 공식 | 1. 여인수(Cofactor)  |   |
+|   |   |  2. 연립동차 일차방정식의 해법  |   |
+|   |   |  3. 비동차 연립일차방정 식의 해법  |   |
+
+1
+
+|   | 바. 역행렬의 계산 |   |
+| --- | --- | --- |
+|  3. 벡터 | 가. n-공간 |   |
+|   |  나.위치벡터 | 1. 유향선분  |
+|   |   |  2. 유향선분과 위치벡터  |
+|   |  다. 내적 | 1. 2-공간, 3-공간상의 벡터의 내적  |
+|   |   |  2. n-공간에서의 내적  |
+|   |  라. 직선과 평면의 방정식 | 1. 직선의 방정식  |
+|   |   |  2. 평면의 방정식  |
+|   |   |  3. 벡터의 외적  |
+|   |  마. 연립일차부등식과 볼록집합 및 간단한 선형계획의 문제 | 1. 선형계획의 기본 개념  |
+|   |   |  2. 선형계획의 해법  |
+|  4. 미분법과 그 응용 | 가. 극한 | 1. 극한의 기본개념  |
+|   |   |  2. 로피탈의 정리  |
+|   |  나. 도함수 | 1. 미분계수  |
+|   |   |  2. 도함수의 응용  |
+|   |  다. 다항함수와 유리함수의 미분법 |   |
+|   |  라. 음함수의 미분법 |   |
+|   |  마. 역함수와 그 미분법 | 1. 역함수의 미분 가능성  |
+|   |   |  2. 삼각함수의 미분법  |
+|   |   |  3. 역삼각함수의 미분법  |
+|   |  바. 지수함수와 로그함수의 미분법 |   |
+
+2
+
+|   | 사.미분법의 응용 | 1. 곡선의 매개 방정식 2. 근사값의 계산 |   |
+| --- | --- | --- | --- |
+|  5. 적분법 | 가. 부정적분 | 1. 부정적분 |   |
+|   |   |  2. 특수함수의 부정적분  |   |
+|   |  나. 정적분 | 1. 정적분과 리이만 합  |   |
+|   |   |  2. 정적분의 응용  |   |
+|   |  다. 미적분학의 기본정리 |   |   |
+|   |  라. 치환적분법과 부분적분법 | 1. 부분적분법  |   |
+|   |   |  2. 치환적분법  |   |
+|   |  마. 간단한 일계 미분방정식 |   |   |
+|  6. 편미분법 | 가. 공간직교좌표계 | 1. 직교좌표계  |   |
+|   |   |  2. 원주좌표계  |   |
+|   |   |  3. 구면좌표계  |   |
+|   |  나. 다변수함수 | 1. 다변수함수  |   |
+|   |   |  2. 미분가능성  |   |
+|   |  다. 편도함수 |   |   |
+|   |  라. 전미분 | 1. 다변수함수의 증분과 전미분  |   |
+|   |   |  2. 음함수의 미분  |   |
+|   |  마. 합성함수의 편미분법 | 1. 연쇄법칙  |   |
+
+## 시험문제 예시
+
+1. 함수 $f(x) = x^2 + 2x - 3, x > 0$ 의 역함수를 $g$ 라 할 때, $g'(0)$ 의 값은?
+
+① 1 ② 2 ③ 1/2 ④ 1/4
+
+[풀이] $f'(x)=2x+2$ 이므로 $g'(y)=1/(2x+2)$ 이고, 한편 $f(1)=0$ 이면 $g(0)=1$ 이므로 $g'(0)=1/f(1)=1/4$
+
+[정답] ④
+
+3
+
+2. A가 임의의 2×2 행렬일 때, 다음 중 옳은 것은?
+
+( 단, A의 행렬식은 |A|로 나타낸다.)
+
+① |2A| = 2|A|
+
+② A² = A이면 A는 영행렬 또는 단위행렬이다.
+
+③ |-A| = -|A|
+
+④ 임의의 2×2 행렬 B에 대해 |AB|=|A||B| 이다.
+
+[정답] ④
+
+3. 정방행렬 A 에 관한 다음 명제 중 옳은 것만 골라 놓은 것은?
+
+$$A = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 6 & 5 & 4 & 3 & 2 & 1 \\ 3 & 2 & 1 & 6 & 5 & 4 \\ 7 & 7 & 7 & 7 & 7 & 7 \\ 9 & 7 & 7 & 9 & 7 & 5 \\ 0 & 1 & 0 & 2 & 0 & 3 \end{pmatrix}$$
+
+(a) A의 역행렬은 존재하지 않는다.
+
+(b) A의 전치행렬의 행렬식의 값은 양수이다.
+
+(c) A의 행렬식의 값은 0이다.
+
+(d) A의 행렬식의 값은 1이다.
+
+(e) A의 역행렬의 행렬식은 A의 행렬식의 값과 같다.
+
+① (a), (c)
+
+② (b), (d), (e)
+
+③ (b), (c), (e)
+
+④ (a), (d)
+
+[정답] ① 주어진 정방행렬의 제 4행이 제 1행과 제 2행의 합으로 표시되므로 주어진 행렬의 행렬식의 값은 0이다.
+
+그러므로, 역행렬은 존재하지 않는다. 한편, 전치행렬의 행렬식의 값은 주어진 행렬의 행렬식의 값과 같다.
+
+4. 두 집합 A, B 에 대하여 A ∩ B = φ 일 때, (A ∩ Bᶜ) ∪ (Aᶜ ∩ B) 를 간단히 하면?
+
+① A
+
+② B
+
+③ A ∪ B
+
+④ A - B
+
+[정답] ③
+
+5. 부정적분 ∫ (1/(4+x²)) dx 를 계산하면?
+
+4
+
+① $\tan^{-1}\frac{x}{2} + c$ ② $\frac{1}{2}\tan^{-1}\frac{x}{2} + c$ ③ $\sin^{-1}\frac{x}{2} + c$ ④ $\frac{1}{2}\sin^{-1}\frac{x}{2} + c$
+
+[정답] ②
+
+6. 미분가능한 함수 $f(x)$ 에 대해 $\int_2^x f(t) \, dt = f(x) + 4$ 일 때, 미분계수 $f'(2)$ 를 구하면?
+
+① 4 ② -4 ③ 2 ④ -2
+
+[정답] ②
+
+7. $f(x, y) = x^2 - 2xy + 3y^2$ 일 때, 극한값 $\lim_{k \to 0} \frac{f(x, y+k) - f(x, y)}{k}$ 를 구하면?
+
+① $2x - 2y$ ② $-2x + 2y$ ③ $-2x + 6y$ ④ $2x - 6y$
+
+[정답] ③
+
+8. 세 점 $(-4, 2, -2), (-1, 3, 2), (5, a, b)$ 가 한 직선 상에 있을 때, $a$ 와 $b$ 의 값을 구하면?
+
+① $a = 5, b = 10$ ② $a = 5, b = 5$ ③ $a = 0, b = 10$ ④ $a = 0, b = 5$
+
+[정답] ①
+
+9. 극한값 $\lim_{x \to 0} (1 + x)^{\frac{1}{x}}$ 을 구하면?
+
+① 0 ② 1 ③ $e$ ④ $\infty$
+
+[정답] ③
+
+5
+
+|  분야 | 과정 | 과목명  |
+| --- | --- | --- |
+|  교양 | 교양과정(1과정) | 기초통계학  |
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  1. 통계학 입문 | 가. 통계의 생성과 저장 |   |
+|   |  나. 통계의 사용 |   |
+|   |  다. 모집단과 표본 |   |
+|   |  라. 측정척도 |   |
+|   |  마. 자료의 계층 |   |
+|  2. 표와 그래프 기술통계 | 가. 도수분포표 |   |
+|   |  나. 막대그림과 파이그림 |   |
+|   |  다. 히스토그램 |   |
+|   |  라. 상자그림 |   |
+|   |  마. 상관표와 산점도 |   |
+|  3. 수치 기술통계 | 가. 중심위치의 척도 |   |
+|   |  나. 산포의 척도 |   |
+|   |  다. 특이값의 발견 |   |
+|   |  라. 연관성 척도 |   |
+|   |  마. 그룹자료의 평균과 분산 |   |
+|  4. 확률과 확률변수 | 가. 확률의 기본 개념 |   |
+|   |  나. 확률의 계산 |   |
+|   |  다. 확률변수 |   |
+|   |  라. 기댓값과 분산 |   |
+|  5. 이산형 확률분포 | 가. 베르누이분포 |   |
+|   |  나. 이항분포 |   |
+|   |  다. 초기하분포 |   |
+|   |  라. 포아송분포 |   |
+|  6. 연속형 확률분포 | 가. 정규분포 |   |
+|   |  나. 주요 연속형 확률분포 |   |
+
+-1-
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  7. 표본추출과 표본분포 | 가. 표본조사와 전수조사 |   |
+|   |  나. 표본추출 방법 및 분류 |   |
+|   |  다. 표본비율 및 표본평균의 분포 |   |
+|   |  라. 카이제곱 통계량의 분포 |   |
+|   |  마. t통계량 및 F통계량의 분포 |   |
+|  8. 통계적 추정 | 가. 점추정 및 구간추정 |   |
+|   |  나. 계수치의 추정 |   |
+|   |  다. 계량치의 추정 |   |
+|  9. 통계적 가설검정 | 가. 가설검정의 이해 |   |
+|   |  나. 모비율 검정 |   |
+|   |  다. 모평균 검정 |   |
+|   |  라. 모분산 검정 |   |
+|   |  마. 가설검정과 구간추정 |   |
+|  10. 통계적 비교 | 가. 두 모집단의 계수치와 계량치의 비교 |   |
+|   |  나. 분산분석의 기본 개념 |   |
+|   |  다. 일원배치법 |   |
+|   |  라. 이원배치법 |   |
+|  11. 통계모형 | 가. 상관분석 |   |
+|   |  나. 회귀분석과 적합도 검정 |   |
+
+## 시험 문제 예시
+
+1. 초등학생을 대상으로 한 혈액형 조사 자료를 정리할 때, 사용할 수 있는 그래프는?
+
+① 막대그래프와 파이그래프
+
+② 히스토그램과 파이그래프
+
+③ 줄기와 잎 그림과 히스토그램
+
+④ 막대그래프와 상자 그림
+
+[정답] ①
+
+-2-
+
+2. 표본분산이 나머지 셋과 다른 것은?
+
+① 5, 7, 8, 9, 10
+
+② 1, 3, 4, 5, 6
+
+③ -10, -9, -8, -7, -5
+
+④ 16, 17, 19, 20, 21
+
+[정답] ④
+
+3. 다음 확률변수의 분포에서 ㉠기댓값과 ㉡분산으로 옳은 것은?
+
+|  x | 0 | 1 | 2  |
+| --- | --- | --- | --- |
+|  P (X=x) | 1/4 | 1/2 | 1/4  |
+
+㉠ ㉡
+① 0.5 1.5
+③ 1 0.5
+
+㉠ ㉡
+② 0.5 0.5
+④ 1 1.5
+
+[정답] ③
+
+4. 다음 설명에 해당하는 제1종 오류는?
+
+A 과자의 실제 평균 중량이 포장에 제시된 중량 200g과 일치하는지 검정하고자 한다.
+귀무가설은 과자 중량의 평균이 200g과 같다는 것이고, 대립가설은 그렇지 않다는 것
+이다.
+
+① 실제 과자 중량의 평균이 200g이 아닐 때, 검정은 200g이 맞다고 결론내리는 것이다.
+② 실제 과자 중량의 평균이 200g일 때, 검정도 200g이 맞다고 결론내리는 것이다.
+③ 실제 과자 중량의 평균이 200g일 때, 검정은 그렇지 않다고 결론내리는 것이다.
+④ 실제 과자 중량의 평균이 200g이 아닐 때, 검정도 200g이 아니라고 결론내리는 것이다.
+
+[정답] ③
+
+5. ( ) 안에 들어갈 값으로 알맞은 것은?
+
+A 고등학교 남학생의 평균 키를 알아보기 위해 100명의 학생을 무작위로 추출하여 키의
+평균값에 대한 95% 신뢰구간을 구했더니 그 길이가 2.352cm였다. 전체 학생의 키는
+정규분포를 따른다고 가정하고, 표본의 크기를 400명으로 늘렸을 때 95% 신뢰구간의
+길이는 ( )cm이다.
+
+① 0.588cm
+
+② 1.176cm
+
+③ 2.352cm
+
+④ 4.704cm
+
+[정답] ②
+
+-3-
+
+|  분야 | 과정 | 과목명  |
+| --- | --- | --- |
+|  교양 | 교양과정(1과정) | 컴퓨터의 이해  |
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  1. 정보사회와 컴퓨터 | 가. 정보사회와 정보혁명 |   |
+|   |  나. 정보통신기술과 뉴미디어 |   |
+|   |  다. 컴퓨터시스템의 구성과 기능 |   |
+|   |  라. 컴퓨터의 종류 |   |
+|   |  마. 데이터와 정보 |   |
+|   |  바. 데이터 처리 |   |
+|  2. 컴퓨터와 통신산업의 발전 | 가. 초창기의 계산도구 |   |
+|   |  나. 전자식 계산기의 등장 |   |
+|   |  다. 프로그램 내장 방식 |   |
+|   |  라. 컴퓨터산업의 발전단계 |   |
+|   |  마. 컴퓨터와 통신의 결합 |   |
+|   |  바. 컴퓨터산업의 미래 |   |
+|  3. 컴퓨터 입출력 | 가. 입출력의 개요 |   |
+|   |  나. 데이터 입력 |   |
+|   |  다. 입력 데이터 편집 |   |
+|   |  라. 정보의 출력 |   |
+|  4. 처리장치와 데이터 처리 | 가. 처리장치의 개요 |   |
+|   |  나. 데이터의 저장과 표현 |   |
+|   |  다. 주기억장치 주소와 데이터 저장 |   |
+|   |  라. 컴퓨터명령어의 형태와 실행 |   |
+
+1-
+
+|   | 마. 기억장치의 발달과정과 반도체 기억장치 |   |
+| --- | --- | --- |
+|   | 바. 데이터 처리 |   |
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  5. 보조기억장치와 데이터 저장 | 가. 보조기억장치의 개요 |   |
+|   |  나. 자기테이프 기억장치 |   |
+|   |  다. 자기디스크 기억장치 |   |
+|   |  라. 광디스크 |   |
+|   |  마. 반도체 기억장치 |   |
+|   |  바. 저장장치의 진화 |   |
+|  6. 소프트웨어 | 가. 소프트웨어 개요 |   |
+|   |  나. 시스템 소프트웨어 |   |
+|   |  다. 응용 소프트웨어 |   |
+|  7. 프로그래밍 | 가. 프로그래밍 언어 개요 |   |
+|   |  나. 고급 언어의 종류별 특성 |   |
+|   |  다. 프로그래밍 언어의 구성요소 |   |
+|   |  라. 객체지향 프로그래밍 |   |
+|  8. 데이터베이스 | 가. 데이터베이스 개요 |   |
+|   |  나. 데이터베이스 관리 시스템 |   |
+|   |  다. 데이터베이스 시스템의 3계층 스키마 구조 |   |
+|   |  라. 데이터베이스 시스템의 장단점 |   |
+|   |  마. 데이터 웨어하우스 |   |
+|  9. 네트워크와 인터넷 | 가. 네트워크 개요 |   |
+|   |  나. 네트워크 통신망 분류 및 종류 |   |
+|   |  다. 네트워크의 활용 |   |
+|   |  라. 인터넷 |   |
+|  10. 정보보안 | 가. 정보보안 개요 |   |
+
+2-
+
+|   | 나. 해킹 |   |
+| --- | --- | --- |
+|   | 다. 악성 프로그램 |   |
+|   | 라. 보안 강화 |   |
+|   | 마. 정보 윤리 |   |
+|  11. 멀티미디어 | 가. 멀티미디어 개요 |   |
+|   |  나. 디지털 미디어 |   |
+|   |  다. 압축 |   |
+|   |  라. 멀티미디어의 활용 |   |
+
+|  대영역 | 중영역 | 소영역  |
+| --- | --- | --- |
+|  12. 모바일 서비스 | 가. 모바일 서비스의 개요 |   |
+|   |  나. 모바일 운영체제의 특징 |   |
+|   |  다. 모바일 서비스 사례 |   |
+|   |  라. 모바일의 진화 |   |
+|  13. 4차 산업혁명 IT 기술 | 가. 사물인터넷(IoT) |   |
+|   |  나. 클라우드(Cloud) |   |
+|   |  다. 빅데이터(Big Data) |   |
+|   |  라. 인공지능(AI) |   |
+
+3-
+
+## 시험 문제 예시
+
+1. 컴퓨터시스템의 구성장치와 그 예의 연결이 옳은 것은?
+
+① 입력장치 - 모니터
+② 기억장치 - CPU
+③ 출력장치 - 마우스
+④ 출력장치 - 프린터
+
+[정답] ④
+
+2. 다음 설명에 해당하는 보조기억장치는?
+
+자기디스크와 동일한 인터페이스를 가지나, 디스크 대신 반도체 메모리를 사용하여 데이터를 저장하는 저장장치이다.
+
+① 자기테이프
+② SSD
+③ CD
+④ DVD
+
+[정답] ②
+
+3. 독학학위제의 도메인 이름 'bdes.nile.or.kr'에 대한 설명으로 옳지 않은 것은?
+
+① kr은 한국을 나타낸다.
+② or은 비영리를 의미한다.
+③ nile.or.kr은 bdes.nile.or.kr의 하위 도메인이다.
+④ 최상위 도메인은 kr이다.
+
+[정답] ③
+
+4. 다음 설명에 해당하는 악성코드는?
+
+사용자의 문서 파일 등을 암호화한 후 암호를 풀기 위해서는 비트코인 등을 송금하도록 유도한다.
+
+① 피싱
+② 랜섬웨어
+③ 웜
+④ 백도어
+
+[정답] ②
+
+5. 프로그램 설치 없이 로그인만 하여도 소프트웨어의 기능을 사용할 수 있는 클라우드 서비스 유형은?
+
+① SaaS
+② PaaS
+③ IaaS
+④ FaaS
+
+4-
+
+[정답] ①
+
+5-
+
+|  분야 | 과정 | 과목명  |
+| --- | --- | --- |
+|  교양 | 교양과정(1과정) | 자연과학의 이해  |
+
+|  대 영역 | 중 영역 | 소 영역  |
+| --- | --- | --- |
+|  1. 18, 19세기 물리학과 열역학의 형성 | 가. 18, 19세기 물리학의 일반적 특징 | 1. 라플라스학파  |
+|   |   |  2. 동역학주의자들의 견해  |
+|   |  나. 18세기 칼로릭이론 |   |
+|   |  다. 열역학 제1법칙의 확립 | 1. 줄  |
+|   |   |  2. 마이어와 헬름홀츠  |
+|   |  라. 열역학 제2법칙 | 1. 열역학 제1법칙과 카르노윈리의 모순  |
+|   |   |  2. 모순의 해결  |
+|   |   |  3. 열역학 제2법칙과 기체의 운동  |
+|  2. 과학과 산업기술 | 가. 과학과 기술의 접근 과정 | 1. 르네상스시대  |
+|   |   |  2. 산업혁명기  |
+|   |  나. 19세기 중엽 이래 형성된 과학의 기술화와 기술의 과학화 |   |
+|  3. 근대과학과 현대 과학기술의 특성 | 가. 중세의 자연관 | 1. 중세의 아리스토텔레스주의적 자연관  |
+|   |  나. 근대과학의 자연관 | 1. 근대 역학의 창시자 갈릴레이의 자연관  |
+|   |   |  2. 프랜시스 베이컨  |
+|   |   |  3. 르네 데카르트  |
+|   |  다. 현대과학의 특성 |   |
+|  4. 에너지 문제 | 가. 원자탄 개발 | 1. 핵분열 발견  |
+|   |   |  2. 미국과 독일의 원자탄 개발 과정  |
+|   |   |  3. 원자탄의 원리와 그것의 파괴적 작용  |
+|   |   |  4. 원자탄 개발과 과학연구의 변화  |
+|   |  나. 원자 발전 | 1. 원자력발전 탄생의 배경  |
+|   |   |  2. 원자력발전의 원리  |
+|   |   |  3. 원자력발전소 사고  |
+|   |  다. 원자력 발전 논의의 쟁점들과 | 1. 우라늄 매장량의 한계와 고속증식로  |
+
+1-
+
+|   | 대체에너지 | 2. 원자력 발전의 경제성 논의  |
+| --- | --- | --- |
+|   |  | 3. 핵폐기물의 위험 및 사고  |
+|   |  | 4. 대안적 과학의 가능성  |
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  5. 생물과 생명 | 가. 생물의 성질과 분류 | 1. 생물의 기본 성질  |
+|   |   |  2. 세포의 구성과 구조  |
+|   |   |  3. 생물의 대사와 분류  |
+|   |  나. 생명의 기원과 진화 | 1. 생명의 발생과 기원론  |
+|   |   |  2. 화학적 진화  |
+|   |   |  3. 생물학적 진화  |
+|   |   |  4. 인류의 진화  |
+|  6. 유전과 환경 | 가. 유전과 유전 공학 | 1. 유전의 본질  |
+|   |   |  2. 유전자 재조합  |
+|   |   |  3. 유전 정보의 수집과 이용  |
+|   |   |  4. 유전 공학  |
+|   |  나. 환경과 인간 | 1. 생태계와 영양 단계  |
+|   |   |  2. 물질의 순환  |
+|   |   |  3. 날씨와 기후  |
+|   |   |  4. 자원 및 환경오염  |
+|   |   |  5. 인간에 의한 환경의 변화  |
+|  7. 과학기술과 환경 문제 | 가. 과학기술의 발달과 환경 문제의 성격 변화 | 1. 과학과 기술 사이의 관계 변천 과정  |
+|   |   |  2. 과학기술시대 이전과 이후의 환경 문제  |
+|   |   |  3. 고대사회의 환경 문제  |
+|   |   |  4. 16, 17세기 금속의 이용과 환경 문제  |
+|   |   |  5. 산업혁명시대의 석탄 사용과 환경 문제  |
+|   |  나. 과학기술의 특성과 변화 가능성 | 1. 과학기술자  |
+|   |   |  2. 과학기술 자체의 특성  |
+|   |  나. 환경문제와 과학기술 발달 | 1. 환경 문제와 연관된 과학기술의 범위  |
+
+2-
+
+|   |  | 2. 과학기술의 근본적인 개혁 문제  |
+| --- | --- | --- |
+
+3-
+
+## 시험 문제 예시
+
+1. 다음 열역학 제1법칙과 관련 없는 학자는?
+
+현대의 에너지 보존법칙으로, 열이나 동력과 같은 에너지는 창조되거나 파괴될 수 없으며, 형태의 전환만 가능할 뿐이다.
+
+① 갈릴레이 ② 마이어스 ③ 헬름홀츠 ④ 줄
+
+[정답] ①
+
+2. 아리스토텔레스의 위계론에서 천상계와 천하계의 서로 다른 두 세상의 존재를 주장한 천상계의 구성 물질에 해당하는 것은?
+
+① 물 ② 공기 ③ 흙 ④ 에테르
+
+[정답] ④
+
+3. 수학적 연역이 사고의 중심이 되어야 하며, 그것이 자연 법칙에 대한 인식을 완성한다고 주장한 학자는?
+
+① 베이컨 ② 데카르트 ③ 다윈 ④ 뉴턴
+
+[정답] ②
+
+4. 여러 가지 물질로 구성되어 있는 생명의 기본 단위는?
+
+① 기관 ② 조직 ③ 세포 ④ 핵
+
+[정답] ③
+
+5. 디옥시리보 뉴클레오티드 단위체가 종합하여 만들어진 고분자인 유전물질 DNA의 결합과 관계 없는 것은?
+
+① 단백질 ② 인산기 ③ 염기 ④ 디옥시리보오스
+
+[정답] ①
+
+4-
+
+|  단계 | 분야 | 과목명  |
+| --- | --- | --- |
+|  교양과정 | 교양 | 인공지능개론  |
+
+|  대 영 역 | 중 영 역 | 소 영 역  |
+| --- | --- | --- |
+|  1. 인공지능 개요 | 가. 인공지능 이해 | 1. 인공지능의 정의  |
+|   |   |  2. 인공지능의 역사와 발전단계  |
+|   |   |  3. 인공지능의 응용분야 및 전망  |
+|   |  나. 인공지능의 문제와 접근법 | 1. 인공지능이 다루는 문제의 특징  |
+|   |   |  2. 문제 해결 방법  |
+|   |   |  3. 인공지능의 한계와 가능성  |
+|  2. 문제 해결을 위한 탐색 | 가. 문제 표현 | 1.문제 표현의 기본  |
+|   |   |  2.상태공간 그래프  |
+|   |  나. 탐색의 종류 | 1. 무정보 탐색(깊이 우선, 너비 우선)  |
+|   |   |  2. 경험적 탐색(언덕오르기, 최적우선)  |
+|   |  다. 게임트리 및 최대 최소 탐색 | 1. 게임트리 구조  |
+|   |   |  2. 미니맥스 탐색  |
+|  3. 지식 표현과 지식 기반 추론 | 가. 지식의 표현 | 3. 알파·베타 가지치기  |
+|   |   |  1.지식표현의 기본 원리  |
+|   |  나. 추론 방법 | 2.명제논리와 술어논리  |
+|   |   |  1. 연역법과 귀납법  |
+|   |   |  2. 전방향 추론  |
+|   |  다. 불확실한 지식표현 | 3. 역방향 추론  |
+|   |   |  1. 확률기반 추론과 베이직안 네트워크  |
+|   |   |  2. 퍼지집합과 퍼지논리  |
+|  3. 확률적 의사결정 시스템  |   |   |
+|  4. 전문가 시스템과 지식 기반 AI | 가. 전문가 시스템의 개념 | 1. 전문가 시스템의 정의와 필요성  |
+|   |   |  2. 지식기반 시스템의 구조  |
+|   |   |  3. 전문가 시스템의 응용과 한계  |
+|   |  나. 구성 요소 | 1. 지식 베이스  |
+|   |   |  2. 추론 엔진  |
+
+|  5. 머신러닝 | 가. 머신러닝의 개념 | 1. 데이터 기반 학습 구조  |
+| --- | --- | --- |
+|   |   |  2. 학습데이터  |
+|   |   |  3. 학습의 일반화와 과적합 문제  |
+|   |  나. 학습의 종류 | 1. 지도학습  |
+|   |   |  2. 비지도학습  |
+|   |   |  3. 강화학습  |
+|   |  다. 대표 알고리즘 | 1. 예측  |
+|   |   |  2. 분류  |
+|   |   |  3. 군집화  |
+|  6. 신경망과 딥러닝 | 가. 인공신경망 | 1. 뉴런 모델과 가중치, 편향, 활성화 함수  |
+|   |   |  2. 순전파와 역전파  |
+|   |   |  3. 학습률과 최적화  |
+|   |   |  4. 신경회로망 모델  |
+|   |  나. 딥러닝 | 1. 딥러닝 개념  |
+|   |   |  2. 심층 신경망  |
+|   |   |  3. 합성곱 신경망  |
+|   |   |  4. 순환 신경망  |
+|   |  다. AI 아키텍처 | 1. 대규모 언어모델  |
+|   |   |  2. 생성형 AI  |
+|  7. 인공지능의 응용 | 가. 패턴 인식 | 1. 이미지 인식  |
+|   |   |  2. 음성 인식  |
+|   |  나. 자연 언어 처리 |   |
+|   |  다. 지능형 에이전트 |   |
+|  8. 인공지능의 미래 | 가. 인공지능 윤리와 사회적 이슈 | 1. 데이터 편향과 공정성  |
+|   |   |  2. 개인정보 보호와 투명성  |
+|   |   |  3. 인공지능의 책임과 법적 규제  |
+|   |  나. 미래 인공지능의 방향 | 1. 인간 중심 AI  |
+|   |   |  2. 지속가능한 AI  |
+|   |   |  3. 창의적·협력적 AI 사회  |
